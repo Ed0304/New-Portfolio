@@ -16,7 +16,11 @@
     "solution": "解决方案",
     "features": "主要功能",
     "challenges": "挑战",
-    "lessons": "学习收获"
+    "lessons": "学习收获",
+
+    "featured": "精选推荐",
+    "caseStudy": "查看案例",
+    "backToProjects": "返回项目列表"
   },
 
   "list": [
@@ -32,10 +36,11 @@
 
           "description": "一款无障碍 Web 应用，可将网络摄像头捕捉的 BISINDO（印度尼西亚手语）手势翻译为可编辑的印度尼西亚语文本，并发送到用户自己的 Telegram 聊天中。",
 
-          "thumbnail": "/images/rangkai.png",
+          "thumbnail": "/images/rangkai1.png",
 
           "screenshots": [
-            "/images/rangkai.png"
+            "/images/rangkai1.png",
+            "/images/rangkai2.png"
           ],
 
           "technologies": [
@@ -109,10 +114,12 @@
 
           "description": "一款 AI 驱动的决策支持工作台，帮助用户评估海外就业机会：将招聘承诺与雇佣文件进行比对、核查官方信息来源，并清晰呈现缺失或不明确的内容——在签署任何文件或支付任何费用之前。",
 
-          "thumbnail": "/images/opporcheck.png",
+          "thumbnail": "/images/opporcheck1.png",
 
           "screenshots": [
-            "/images/opporcheck.png"
+            "/images/opporcheck1.png",
+            "/images/opporcheck2.png",
+            "/images/opporcheck3.png"
           ],
 
           "technologies": [
@@ -187,10 +194,12 @@
 
           "description": "一款受传统图书馆卡片目录启发的 AI 个人知识目录应用。保存一次文本或 URL，CardVault 即可将其编目为带有摘要、主题和关键词的知识卡片，并可通过关键词搜索与语义搜索重新发现。",
 
-          "thumbnail": "/images/cardvault.png",
+          "thumbnail": "/images/cardvault1.png",
 
           "screenshots": [
-            "/images/cardvault.png"
+            "/images/cardvault1.png",
+            "/images/cardvault2.png",
+            "/images/cardvault3.png"
           ],
 
           "technologies": [

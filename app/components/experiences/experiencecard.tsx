@@ -32,10 +32,10 @@ export default function ExperienceCard({
                 overflow-hidden
                 rounded-3xl
                 border
-                border-zinc-200
-                dark:border-zinc-800
+                border-slate-200
+                dark:border-slate-800
                 bg-white
-                dark:bg-zinc-900
+                dark:bg-slate-900/60
                 shadow-sm
                 transition-all
                 duration-300
@@ -69,14 +69,14 @@ export default function ExperienceCard({
                                 items-center
                                 gap-2
                                 rounded-full
-                                bg-blue-200
+                                bg-sky-100
                                 px-3
                                 py-1
                                 text-sm
                                 font-medium
-                                text-blue-700
-                                dark:bg-blue-900/40
-                                dark:text-blue-300
+                                text-sky-800
+                                dark:bg-sky-950/70
+                                dark:text-sky-200
                             ">
                                 <Trophy size={15}/>
                                 {experience.type}
@@ -225,14 +225,14 @@ export default function ExperienceCard({
                                         items-center
                                         gap-2
                                         rounded-full
-                                        bg-blue-200
+                                        bg-sky-100
                                         px-3
                                         py-1
                                         text-sm
                                         font-medium
-                                        text-blue-700
-                                        dark:bg-blue-900/40
-                                        dark:text-blue-300
+                                        text-sky-800
+                                        dark:bg-sky-950/70
+                                        dark:text-sky-200
                                     "
                                 >
 

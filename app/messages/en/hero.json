@@ -4,5 +4,15 @@
     "title": "International-facing Aspiring Software Engineer",
     "description": "Building multilingual web applications for a global audience.",
     "viewWork": "View My Work",
-    "getInTouch": "Get in Touch"
+    "getInTouch": "Get in Touch",
+
+    "aboutTitle": "About Me",
+    "interestsTitle": "Interests",
+    "stackTitle": "Technology Stack",
+    "achievementsTitle": "Achievements & Certifications",
+    "interests": [
+        "Software Engineering",
+        "AI Engineering",
+        "Cybersecurity"
+    ]
 }

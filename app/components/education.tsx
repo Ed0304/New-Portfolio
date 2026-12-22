@@ -43,6 +43,7 @@ export default function Education({ dict }: EducationProps) {
                 {dict.title}
             </motion.h2>
 
+            <div className="relative space-y-6 border-l border-slate-200 pl-6 dark:border-slate-800 sm:pl-10">
             {dict.education.map((education, index) => (
                 <motion.div
                     key={education.id}
@@ -68,20 +69,23 @@ export default function Education({ dict }: EducationProps) {
                         y: -6,
                     }}
                     className="
-                        mb-6
-                        rounded-2xl
+                        relative
+                        rounded-3xl
                         border
-                        border-zinc-200
+                        border-slate-200
                         bg-white
-                        dark:border-zinc-800
-                        dark:bg-zinc-900/40
                         p-8
+                        shadow-sm
                         transition-colors
                         duration-300
-                        hover:border-zinc-300
-                        dark:hover:border-zinc-700
+                        hover:border-sky-300
+                        dark:border-slate-800
+                        dark:bg-slate-900/60
+                        dark:hover:border-sky-800
                     "
                 >
+                    <span className="absolute -left-8 top-10 h-3.5 w-3.5 rounded-full border-2 border-sky-500 bg-slate-50 sm:-left-12 dark:bg-slate-950" />
+
                     {/* Header */}
 
                     <div className="flex justify-between items-start">
@@ -225,8 +229,8 @@ export default function Education({ dict }: EducationProps) {
                                     overflow-hidden
                                     mt-6
                                     border-t
-                                    border-zinc-200
-                                    dark:border-zinc-800
+                                    border-slate-200
+                                    dark:border-slate-800
                                     pt-6
                                     space-y-6
                                 "
@@ -283,6 +287,7 @@ export default function Education({ dict }: EducationProps) {
                     </AnimatePresence>
                 </motion.div>
             ))}
+            </div>
         </section>
     );
 }

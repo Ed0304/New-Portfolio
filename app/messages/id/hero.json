@@ -4,5 +4,15 @@
     "title": "Calon Software Engineer berorientasi internasional",
     "description": "Saya membangun aplikasi web multibahasa untuk pengguna di seluruh dunia.",
     "viewWork": "Lihat Karya Saya",
-    "getInTouch": "Hubungi Saya"
+    "getInTouch": "Hubungi Saya",
+
+    "aboutTitle": "Tentang Saya",
+    "interestsTitle": "Minat",
+    "stackTitle": "Tumpukan Teknologi",
+    "achievementsTitle": "Pencapaian & Sertifikasi",
+    "interests": [
+        "Rekayasa Perangkat Lunak",
+        "Rekayasa AI",
+        "Keamanan Siber"
+    ]
 }

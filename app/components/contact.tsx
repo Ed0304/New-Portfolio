@@ -69,10 +69,10 @@ export default function ContactForm({dict}:ContactProps) {
             className="
                 rounded-3xl
                 border
-                border-zinc-200
-                dark:border-zinc-800
+                border-slate-200
+                dark:border-slate-800
                 bg-white
-                dark:bg-zinc-900
+                dark:bg-slate-900/60
                 shadow-sm
                 p-8
             "
@@ -115,17 +115,17 @@ export default function ContactForm({dict}:ContactProps) {
                                 w-full
                                 rounded-xl
                                 border
-                                border-zinc-300
-                                dark:border-zinc-700
+                                border-slate-300
+                                dark:border-slate-700
                                 bg-white
-                                dark:bg-zinc-800
+                                dark:bg-slate-800
                                 px-4
                                 py-3
                                 outline-none
                                 transition
-                                focus:border-blue-500
+                                focus:border-sky-500
                                 focus:ring-2
-                                focus:ring-blue-500/20
+                                focus:ring-sky-500/20
                             "
                         />
                     </div>
@@ -150,17 +150,17 @@ export default function ContactForm({dict}:ContactProps) {
                                 w-full
                                 rounded-xl
                                 border
-                                border-zinc-300
-                                dark:border-zinc-700
+                                border-slate-300
+                                dark:border-slate-700
                                 bg-white
-                                dark:bg-zinc-800
+                                dark:bg-slate-800
                                 px-4
                                 py-3
                                 outline-none
                                 transition
-                                focus:border-blue-500
+                                focus:border-sky-500
                                 focus:ring-2
-                                focus:ring-blue-500/20
+                                focus:ring-sky-500/20
                             "
                         />
                     </div>
@@ -185,17 +185,17 @@ export default function ContactForm({dict}:ContactProps) {
                                 w-full
                                 rounded-xl
                                 border
-                                border-zinc-300
-                                dark:border-zinc-700
+                                border-slate-300
+                                dark:border-slate-700
                                 bg-white
-                                dark:bg-zinc-800
+                                dark:bg-slate-800
                                 px-4
                                 py-3
                                 outline-none
                                 transition
-                                focus:border-blue-500
+                                focus:border-sky-500
                                 focus:ring-2
-                                focus:ring-blue-500/20
+                                focus:ring-sky-500/20
                             "
                         />
                     </div>
@@ -220,18 +220,18 @@ export default function ContactForm({dict}:ContactProps) {
                                 w-full
                                 rounded-xl
                                 border
-                                border-zinc-300
-                                dark:border-zinc-700
+                                border-slate-300
+                                dark:border-slate-700
                                 bg-white
-                                dark:bg-zinc-800
+                                dark:bg-slate-800
                                 px-4
                                 py-3
                                 outline-none
                                 transition
                                 resize-none
-                                focus:border-blue-500
+                                focus:border-sky-500
                                 focus:ring-2
-                                focus:ring-blue-500/20
+                                focus:ring-sky-500/20
                             "
                         />
                     </div>
@@ -244,13 +244,14 @@ export default function ContactForm({dict}:ContactProps) {
                             type="submit"
                             className="
                                 rounded-xl
-                                bg-blue-600
+                                bg-sky-600
                                 px-6
                                 py-3
                                 font-medium
                                 text-white
+                                shadow-sm
                                 transition
-                                hover:bg-blue-700
+                                hover:bg-sky-500
                             "
                         >
                             {dict.send}

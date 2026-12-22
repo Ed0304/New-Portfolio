@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
+import { MotionConfig } from "motion/react";
 
 export function Providers({
     children,
@@ -10,10 +11,10 @@ export function Providers({
     return (
         <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="system"
             enableSystem
         >
-            {children}
+            <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </ThemeProvider>
     );
 }

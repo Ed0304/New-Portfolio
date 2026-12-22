@@ -16,7 +16,11 @@
     "solution": "Solusi",
     "features": "Fitur Utama",
     "challenges": "Tantangan",
-    "lessons": "Pelajaran yang Dipetik"
+    "lessons": "Pelajaran yang Dipetik",
+
+    "featured": "Unggulan",
+    "caseStudy": "Studi Kasus",
+    "backToProjects": "Kembali ke Proyek"
   },
 
   "list": [
@@ -32,10 +36,11 @@
 
       "description": "Aplikasi web aksesibilitas yang menerjemahkan gestur BISINDO (Bahasa Isyarat Indonesia) dari webcam menjadi teks Bahasa Indonesia yang dapat diedit, lalu dikirim ke chat Telegram milik pengguna sendiri.",
 
-      "thumbnail": "/images/rangkai.png",
+      "thumbnail": "/images/rangkai1.png",
 
       "screenshots": [
-        "/images/rangkai.png"
+        "/images/rangkai1.png",
+        "/images/rangkai2.png"
       ],
 
       "technologies": [
@@ -109,10 +114,12 @@
 
       "description": "Workspace pendukung keputusan berbasis AI yang membantu Anda mengevaluasi peluang kerja di luar negeri dengan membandingkan janji rekrutmen terhadap dokumen ketenagakerjaan, memeriksa sumber resmi, serta menunjukkan hal yang hilang atau belum jelas — sebelum menandatangani atau membayar apa pun.",
 
-      "thumbnail": "/images/opporcheck.png",
+      "thumbnail": "/images/opporcheck1.png",
 
       "screenshots": [
-        "/images/opporcheck.png"
+        "/images/opporcheck1.png",
+        "/images/opporcheck2.png",
+        "/images/opporcheck3.png"
       ],
 
       "technologies": [
@@ -187,10 +194,12 @@
 
       "description": "Katalog pengetahuan pribadi berbasis AI yang terinspirasi katalog kartu perpustakaan tradisional. Simpan teks atau URL satu kali, dan CardVault akan mengatalogkannya menjadi kartu pengetahuan dengan ringkasan, subjek, dan kata kunci — siap ditemukan kembali melalui pencarian kata kunci dan semantik.",
 
-      "thumbnail": "/images/cardvault.png",
+      "thumbnail": "/images/cardvault1.png",
 
       "screenshots": [
-        "/images/cardvault.png"
+        "/images/cardvault1.png",
+        "/images/cardvault2.png",
+        "/images/cardvault3.png"
       ],
 
       "technologies": [

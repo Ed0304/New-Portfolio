@@ -11,8 +11,8 @@ export default function Footer() {
             className="
                 mt-20
                 border-t
-                border-zinc-200
-                dark:border-zinc-800
+                border-slate-200
+                dark:border-slate-800
             "
         >
             <div
@@ -35,7 +35,7 @@ export default function Footer() {
                     </h3>
 
                     <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        Let's build something that makes the world a better place.
+                        Let&apos;s build something that makes the world a better place.
                     </p>
                 </div>
 
@@ -67,7 +67,7 @@ export default function Footer() {
                             transition-all
                             duration-200
                             hover:-translate-y-1
-                            hover:text-blue-600
+                            hover:text-sky-600 dark:hover:text-sky-400
                         "
                     >
                         <FaLinkedin />

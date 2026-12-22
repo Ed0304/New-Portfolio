@@ -4,5 +4,15 @@
     "title": "立志成为面向国际市场的软件工程师",
     "description": "我为全球用户开发多语言 Web 应用程序。",
     "viewWork": "查看我的作品",
-    "getInTouch": "联系我"
+    "getInTouch": "联系我",
+
+    "aboutTitle": "关于我",
+    "interestsTitle": "兴趣方向",
+    "stackTitle": "技术栈",
+    "achievementsTitle": "成就与认证",
+    "interests": [
+        "软件工程",
+        "AI 工程",
+        "网络安全"
+    ]
 }

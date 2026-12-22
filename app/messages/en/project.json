@@ -16,7 +16,11 @@
     "solution": "Solution",
     "features": "Key Features",
     "challenges": "Challenges",
-    "lessons": "What I Learned"
+    "lessons": "What I Learned",
+
+    "featured": "Featured",
+    "caseStudy": "Case Study",
+    "backToProjects": "Back to Projects"
   },
 
   "list": [
@@ -32,10 +36,11 @@
 
       "description": "An accessibility web app that translates BISINDO (Indonesian Sign Language) gestures captured on webcam into editable Indonesian text, which users can then send to their own Telegram chat.",
 
-      "thumbnail": "/images/rangkai.png",
+      "thumbnail": "/images/rangkai1.png",
 
       "screenshots": [
-        "/images/rangkai.png"
+        "/images/rangkai1.png",
+        "/images/rangkai2.png"
       ],
 
       "technologies": [
@@ -109,10 +114,12 @@
 
       "description": "An AI decision-support workspace that helps people evaluate overseas employment opportunities by comparing recruitment promises against employment documents, checking official sources, and surfacing what is missing or unclear — before they sign or pay.",
 
-      "thumbnail": "/images/opporcheck.png",
+      "thumbnail": "/images/opporcheck1.png",
 
       "screenshots": [
-        "/images/opporcheck.png"
+        "/images/opporcheck1.png",
+        "/images/opporcheck2.png",
+        "/images/opporcheck3.png"
       ],
 
       "technologies": [
@@ -187,10 +194,12 @@
 
       "description": "An AI-powered personal knowledge catalog inspired by traditional library card catalogs. Save text or a URL once, and CardVault catalogs it into a knowledge card with a summary, subjects, and keywords — ready to rediscover through keyword and semantic search.",
 
-      "thumbnail": "/images/cardvault.png",
+      "thumbnail": "/images/cardvault1.png",
 
       "screenshots": [
-        "/images/cardvault.png"
+        "/images/cardvault1.png",
+        "/images/cardvault2.png",
+        "/images/cardvault3.png"
       ],
 
       "technologies": [

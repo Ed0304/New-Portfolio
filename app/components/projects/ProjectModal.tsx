@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { dictionaries } from "@/app/lib/getDictionary";
 import ScreenshotCarousel from "./ScreenshotCarousel";
 import { useEffect } from "react";
@@ -7,6 +9,7 @@ import {
     X,
     Download,
     ExternalLink,
+    BookOpen,
 } from "lucide-react";
 
 import { FaGithub } from "react-icons/fa";
@@ -22,22 +25,26 @@ export default function ProjectModal({
     dict,
     onClose,
 }: ProjectModalProps) {
-
-    if (!project) return null;
+    const params = useParams();
+    const locale = params.locale as string;
 
     useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-            onClose();
-        }
-    };
+        if (!project) return;
 
-    window.addEventListener("keydown", handleEscape);
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                onClose();
+            }
+        };
 
-    return () => {
-        window.removeEventListener("keydown", handleEscape);
-    };
-    }, [onClose]);
+        window.addEventListener("keydown", handleEscape);
+
+        return () => {
+            window.removeEventListener("keydown", handleEscape);
+        };
+    }, [project, onClose]);
+
+    if (!project) return null;
 
     return (
         <div
@@ -59,11 +66,11 @@ export default function ProjectModal({
                     max-w-5xl
                     max-h-[90vh]
                     overflow-y-auto
-                    rounded-2xl
+                    rounded-3xl
                     bg-white
                     p-8
                     shadow-2xl
-                    dark:bg-gray-900
+                    dark:bg-slate-900
                 "
             >
 
@@ -87,14 +94,14 @@ export default function ProjectModal({
                                     mt-4
                                     inline-flex
                                     rounded-full
-                                    bg-purple-100
+                                    bg-sky-100
                                     px-4
                                     py-2
                                     text-sm
                                     font-medium
-                                    text-purple-700
-                                    dark:bg-purple-900/30
-                                    dark:text-purple-300
+                                    text-sky-800
+                                    dark:bg-sky-950/70
+                                    dark:text-sky-200
                                 "
                             >
                                 🏆 {project.event.name}{"track" in project.event && project.event.track ? ` • ${project.event.track}` : ""}
@@ -355,6 +362,27 @@ export default function ProjectModal({
                 {/* ================= Links ================= */}
 
                 <section className="flex flex-wrap gap-4">
+
+                    <Link
+                        href={`/${locale}/projects/${project.id}`}
+                        className="
+                            inline-flex
+                            items-center
+                            gap-2
+                            rounded-lg
+                            bg-sky-600
+                            px-4
+                            py-2
+                            font-medium
+                            text-white
+                            shadow-sm
+                            transition-colors
+                            hover:bg-sky-500
+                        "
+                    >
+                        <BookOpen size={18}/>
+                        <span>{dict.labels.caseStudy}</span>
+                    </Link>
 
                     {project.links.github && (
 

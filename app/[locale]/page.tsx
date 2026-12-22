@@ -1,13 +1,12 @@
-import Image from "next/image";
 import Header from "../components/header";
-import { redirect } from "next/navigation";
 import Footer from "../components/footer";
 import Hero from "../components/hero";
+import BentoIntro from "../components/bento-intro";
 import Education from "../components/education";
 import Projects from "../components/project";
 import Experience from "../components/experience";
 import Contact from "../components/contact";
-import { getDictionary,dictionaries } from "../lib/getDictionary";
+import { getDictionary, dictionaries } from "../lib/getDictionary";
 
 export default async function Home({
     params,
@@ -15,36 +14,39 @@ export default async function Home({
     params: Promise<{ locale: string }>;
 }) {
     const { locale } = await params;
-    const dict = getDictionary(locale as keyof typeof dictionaries)
+    const dict = getDictionary(locale as keyof typeof dictionaries);
 
-  return (
+    return (
         <div
             className="
                 min-h-screen
                 flex
                 flex-col
-
-                bg-zinc-50
-                text-zinc-900
-
+                bg-slate-50
+                text-slate-900
                 transition-colors
                 duration-300
-
-                dark:bg-zinc-950
-                dark:text-white
+                dark:bg-slate-950
+                dark:text-slate-100
             "
         >
-             <Header dict={dict.header} />
+            <Header dict={dict.header} />
 
             <main className="flex-1">
                 <Hero dict={dict.hero} />
-                <Education dict={dict.education}/>
-                <Projects dict={dict.projects}/>
-                <Experience dict={dict.experience}/>
-                <Contact dict= {dict.contact}/>
+                <BentoIntro
+                    hero={dict.hero}
+                    education={dict.education}
+                    experience={dict.experience}
+                    projects={dict.projects}
+                />
+                <Projects dict={dict.projects} />
+                <Education dict={dict.education} />
+                <Experience dict={dict.experience} />
+                <Contact dict={dict.contact} />
             </main>
 
-            <Footer/>
+            <Footer />
         </div>
     );
 }

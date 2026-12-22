@@ -16,7 +16,11 @@
     "solution": "解決方法",
     "features": "主な機能",
     "challenges": "チャレンジ",
-    "lessons": "学んだこと"
+    "lessons": "学んだこと",
+
+    "featured": "注目",
+    "caseStudy": "ケーススタディ",
+    "backToProjects": "プロジェクト一覧へ戻る"
   },
 
   "list": [
@@ -32,10 +36,11 @@
 
         "description": "Webカメラで撮影したBISINDO（インドネシア手話）のジェスチャーを編集可能なインドネシア語テキストに変換し、自分のTelegramチャットへ送信するアクセシビリティWebアプリ。",
 
-        "thumbnail": "/images/rangkai.png",
+        "thumbnail": "/images/rangkai1.png",
 
         "screenshots": [
-          "/images/rangkai.png"
+          "/images/rangkai1.png",
+          "/images/rangkai2.png"
         ],
 
         "technologies": [
@@ -109,10 +114,12 @@
 
         "description": "海外雇用機会の評価を支援するAI意思決定支援ワークスペース。採用時の約束と雇用書類を比較し、公的情報源を確認し、不足している点や不明確な点を提示することで、署名や支払いの前に内容を理解できます。",
 
-        "thumbnail": "/images/opporcheck.png",
+        "thumbnail": "/images/opporcheck1.png",
 
         "screenshots": [
-          "/images/opporcheck.png"
+          "/images/opporcheck1.png",
+          "/images/opporcheck2.png",
+          "/images/opporcheck3.png"
         ],
 
         "technologies": [
@@ -187,10 +194,12 @@
 
         "description": "伝統的な図書館カード目録に着想を得たAI個人知識カタログ。テキストやURLを一度保存すると、CardVaultが要約・主題・キーワード付きの知識カードとして編目し、キーワード検索とセマンティック検索で再発見できます。",
 
-        "thumbnail": "/images/cardvault.png",
+        "thumbnail": "/images/cardvault1.png",
 
         "screenshots": [
-          "/images/cardvault.png"
+          "/images/cardvault1.png",
+          "/images/cardvault2.png",
+          "/images/cardvault3.png"
         ],
 
         "technologies": [

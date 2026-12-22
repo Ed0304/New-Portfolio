@@ -1,137 +1,116 @@
 "use client";
 
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { dictionaries } from "@/app/lib/getDictionary";
 import Image from "next/image";
-import Projects from "../project";
+
+export const FEATURED_PROJECT_IDS = [
+    "opporcheck",
+    "cardvault",
+    "roborally",
+    "rangkai",
+    "signalbait",
+    "phish-or-miss",
+];
+
 type ProjectProps = {
     project: typeof dictionaries.en.projects.list[number];
     dict: typeof dictionaries.en.projects;
     onClick: () => void;
+    className?: string;
 };
-
-
 
 export default function ProjectCard({
     project,
     dict,
     onClick,
+    className = "",
 }: ProjectProps) {
+    const params = useParams();
+    const locale = params.locale as string;
+    const isFeatured = FEATURED_PROJECT_IDS.includes(project.id);
+
     return (
-        <>
         <article
-            className="
-                h-full
+            className={`
+                group
                 flex
+                h-full
                 flex-col
                 overflow-hidden
-                rounded-2xl
+                rounded-3xl
                 border
-                border-gray-200
+                border-slate-200
                 bg-white
-                shadow-md
+                shadow-sm
                 transition-all
                 duration-300
                 hover:-translate-y-1
-                hover:shadow-xl
-                dark:border-gray-700
-                dark:bg-gray-900
-            "
+                hover:border-sky-300
+                hover:shadow-lg
+                dark:border-slate-800
+                dark:bg-slate-900/60
+                dark:hover:border-sky-800
+                ${className}
+            `}
         >
             <div className="relative h-52 w-full overflow-hidden">
                 <Image
                     src={project.thumbnail}
                     alt={project.name}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
+                {isFeatured && (
+                    <span className="absolute left-3 top-3 rounded-full bg-sky-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                        {dict.labels.featured}
+                    </span>
+                )}
             </div>
 
             {/* Content */}
-            <div
-                className="
-                    flex
-                    flex-1
-                    flex-col
-                    p-6
-                "
-            >
-                {/* Project Name */}
-                <h3
-                    className="
-                        text-xl
-                        font-bold
-                        text-gray-900
-                        dark:text-white
-                    "
-                >
+            <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
+                    {project.category} • {project.year}
+                </p>
+
+                <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
                     {project.name}
                 </h3>
 
-                {/* Description */}
-                <p
-                    className="
-                        mt-3
-                        text-sm
-                        leading-6
-                        text-gray-600
-                        dark:text-gray-400
-                    "
-                >
+                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                     {project.description}
                 </p>
 
-                {/* Technologies */}
-                <div
-                    className="
-                        mt-5
-                        flex
-                        flex-wrap
-                        gap-2
-                    "
-                >
+                <div className="mt-5 flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                         <span
                             key={tech}
-                            className="
-                                rounded-full
-                                bg-gray-300
-                                px-3
-                                py-1
-                                text-xs
-                                font-medium
-                                dark:bg-gray-800
-                            "
+                            className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                         >
                             {tech}
                         </span>
                     ))}
                 </div>
 
-                {/* Button */}
-                <div className="mt-auto pt-6">
+                <div className="mt-auto flex gap-2 pt-6">
                     <button
-                        className="
-                            w-full
-                            cursor-pointer
-                            rounded-lg
-                            border
-                            border-gray-300
-                            px-4
-                            py-2
-                            text-sm
-                            font-medium
-                            transition-colors
-                            hover:bg-zinc-300
-                            dark:border-gray-700
-                            dark:hover:bg-gray-800
-                        "
+                        className="flex-1 cursor-pointer rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300"
                         onClick={onClick}
                     >
                         {dict.labels.view_details}
                     </button>
+                    <Link
+                        href={`/${locale}/projects/${project.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-sky-500"
+                    >
+                        {dict.labels.caseStudy}
+                        <ArrowUpRight size={16} />
+                    </Link>
                 </div>
             </div>
         </article>
-        </>
     );
 }

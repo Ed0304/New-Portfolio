@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useParams } from "next/navigation";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { motion } from "motion/react";
@@ -20,7 +20,11 @@ export default function Header({ dict }: HeaderProps) {
     const { resolvedTheme, setTheme } = useTheme();
     const params = useParams();
     const locale = params.locale as keyof typeof LanguageNames;
-    const [mounted, setMounted] = useState(false);
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false
+    );
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const handleDownload = () =>{
@@ -29,10 +33,6 @@ export default function Header({ dict }: HeaderProps) {
         link.download = "Edbert_Taidy_Resume.pdf";
         link.click();
     };
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     if (!mounted) {
         return null;
@@ -44,11 +44,11 @@ export default function Header({ dict }: HeaderProps) {
                 top-0
                 z-50
                 border-b
-                border-zinc-200
-                bg-white/80
+                border-slate-200
+                bg-slate-50/80
                 backdrop-blur-md
-                dark:border-zinc-800
-                dark:bg-zinc-900/80
+                dark:border-slate-800
+                dark:bg-slate-950/80
             "
         >
             <div
@@ -70,12 +70,19 @@ export default function Header({ dict }: HeaderProps) {
                 <Link
                     href={`/${locale}`}
                     className="
-                        text-2xl
+                        flex
+                        items-center
+                        gap-2.5
+                        text-xl
                         font-bold
                         tracking-tight
                     "
                 >
-                    ◈ ET
+                    <span className="text-sky-600 dark:text-sky-400">◈</span>
+                    ET
+                    <span className="hidden font-semibold text-slate-500 xl:inline dark:text-slate-400">
+                        Edbert Taidy
+                    </span>
                 </Link>
 
                 <div className="lg:hidden">
@@ -112,23 +119,23 @@ export default function Header({ dict }: HeaderProps) {
                     
                     "
                 >
-                    <a href="#home" className="transition hover:text-blue-600">
+                    <a href="#home" className="transition hover:text-sky-600 dark:hover:text-sky-400">
                         {dict.home}
                     </a>
 
-                    <a href="#education" className="transition hover:text-blue-600">
+                    <a href="#education" className="transition hover:text-sky-600 dark:hover:text-sky-400">
                        {dict.education}
                     </a>
 
-                    <a href="#projects" className="transition hover:text-blue-600">
+                    <a href="#projects" className="transition hover:text-sky-600 dark:hover:text-sky-400">
                         {dict.projects}
                     </a>
 
-                    <a href="#experience" className="transition hover:text-blue-600">
+                    <a href="#experience" className="transition hover:text-sky-600 dark:hover:text-sky-400">
                         {dict.experience}
                     </a>
 
-                    <a href="#contact" className="transition hover:text-blue-600">
+                    <a href="#contact" className="transition hover:text-sky-600 dark:hover:text-sky-400">
                         {dict.contact}
                     </a>
                 </nav>
@@ -313,7 +320,7 @@ export default function Header({ dict }: HeaderProps) {
                         <a
                             href="#home"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="transition hover:text-blue-600"
+                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
                         >
                             {dict.home}
                         </a>
@@ -321,7 +328,7 @@ export default function Header({ dict }: HeaderProps) {
                         <a
                             href="#education"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="transition hover:text-blue-600"
+                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
                         >
                             {dict.education}
                         </a>
@@ -329,7 +336,7 @@ export default function Header({ dict }: HeaderProps) {
                         <a
                             href="#projects"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="transition hover:text-blue-600"
+                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
                         >
                             {dict.projects}
                         </a>
@@ -337,7 +344,7 @@ export default function Header({ dict }: HeaderProps) {
                         <a
                             href="#experience"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="transition hover:text-blue-600"
+                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
                         >
                             {dict.experience}
                         </a>
@@ -345,7 +352,7 @@ export default function Header({ dict }: HeaderProps) {
                         <a
                             href="#contact"
                             onClick={() => setMobileMenuOpen(false)}
-                            className="transition hover:text-blue-600"
+                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
                         >
                             {dict.contact}
                         </a>
