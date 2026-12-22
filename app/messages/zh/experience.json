@@ -1,6 +1,7 @@
 {
   "title": "经验",
   "present": "至今",
+  "viewAll": "查看所有经历",
 
   "labels": {
     "type": "类型",
@@ -11,7 +12,8 @@
     "highlights": "亮点",
     "noScreenshots": "暂无截图",
     "previousImage": "上一张",
-    "nextImage": "下一张"
+    "nextImage": "下一张",
+    "close": "关闭"
   },
 
   "certLabels": {

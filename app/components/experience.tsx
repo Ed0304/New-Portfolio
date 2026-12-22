@@ -22,21 +22,23 @@ export default function Experience({dict}:ExperienceProps){
                 mx-auto
                 max-w-7xl
                 px-6
-                py-24
+                py-16
+                sm:py-24
                 scroll-mt-24
             ">
             <h2
                 className="
-                    mb-12
-                    text-4xl
+                    mb-8
+                    text-3xl
                     font-bold
                     tracking-tight
+                    sm:text-4xl
                 "
             >
                 {dict.title}
             </h2>
-           
-            <div className="space-y-8">
+
+            <div className="space-y-6">
             {dict.list.map((experience, index) => (
                 <motion.div
                     key={experience.id}

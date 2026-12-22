@@ -19,6 +19,11 @@
     "lessons": "学习收获",
 
     "featured": "精选推荐",
+    "featuredProjects": "精选项目",
+    "allProjects": "所有项目",
+    "showAll": "显示所有项目",
+    "showLess": "收起",
+    "moreTech": "还有 {count} 项",
     "caseStudy": "查看案例",
     "backToProjects": "返回项目列表",
     "close": "关闭项目",

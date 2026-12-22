@@ -88,11 +88,11 @@ export default function ProjectModal({
 
                     <div>
 
-                        <h2 className="text-3xl font-bold">
+                        <h2 className="text-2xl font-bold sm:text-3xl">
                             {project.name}
                         </h2>
 
-                        <p className="mt-2 text-gray-500 dark:text-gray-400">
+                        <p className="mt-2 text-slate-600 dark:text-slate-300">
                             {project.category} • {project.year} • {project.role}
                         </p>
 
@@ -122,15 +122,20 @@ export default function ProjectModal({
                         onClick={onClose}
                         aria-label={dict.labels.close}
                         className="
+                            flex
+                            h-11
+                            w-11
+                            shrink-0
                             cursor-pointer
+                            items-center
+                            justify-center
                             rounded-full
-                            p-2
                             transition-all
                             duration-200
-                            hover:bg-gray-200
+                            hover:bg-slate-200
                             hover:scale-110
                             active:scale-95
-                            dark:hover:bg-gray-700
+                            dark:hover:bg-slate-700
                         "
                     >
                         <X size={24}/>
@@ -149,7 +154,7 @@ export default function ProjectModal({
                     />
                 </div>
 
-                <hr className="my-8 border-gray-200 dark:border-gray-700"/>
+                <hr className="my-8 border-slate-200 dark:border-slate-800"/>
 
                 {/* ================= Overview ================= */}
 
@@ -161,7 +166,7 @@ export default function ProjectModal({
                             {dict.labels.overview}
                         </h3>
 
-                        <p className="leading-7 text-gray-600 dark:text-gray-300">
+                        <p className="leading-7 text-slate-600 dark:text-slate-300">
                             {project.details.overview}
                         </p>
 
@@ -179,7 +184,7 @@ export default function ProjectModal({
                             {dict.labels.problem}
                         </h3>
 
-                        <p className="leading-7 text-gray-600 dark:text-gray-300">
+                        <p className="leading-7 text-slate-600 dark:text-slate-300">
                             {project.details.problem}
                         </p>
 
@@ -197,7 +202,7 @@ export default function ProjectModal({
                             {dict.labels.solution}
                         </h3>
 
-                        <p className="leading-7 text-gray-600 dark:text-gray-300">
+                        <p className="leading-7 text-slate-600 dark:text-slate-300">
                             {project.details.solution}
                         </p>
 
@@ -205,7 +210,7 @@ export default function ProjectModal({
 
                 )}
 
-                <hr className="my-8 border-gray-200 dark:border-gray-700"/>
+                <hr className="my-8 border-slate-200 dark:border-slate-800"/>
 
                 {/* ================= Technologies ================= */}
 
@@ -223,12 +228,14 @@ export default function ProjectModal({
                                 key={tech}
                                 className="
                                     rounded-full
-                                    bg-gray-100
+                                    bg-slate-100
                                     px-3
                                     py-1
                                     text-sm
                                     font-medium
-                                    dark:bg-gray-800
+                                    text-slate-700
+                                    dark:bg-slate-800
+                                    dark:text-slate-200
                                 "
                             >
                                 {tech}
@@ -295,7 +302,7 @@ export default function ProjectModal({
 
                                 <li
                                     key={feature}
-                                    className="leading-7 text-gray-600 dark:text-gray-300"
+                                    className="leading-7 text-slate-600 dark:text-slate-300"
                                 >
                                     {feature}
                                 </li>
@@ -324,7 +331,7 @@ export default function ProjectModal({
 
                                 <li
                                     key={challenge}
-                                    className="text-gray-600 dark:text-gray-300"
+                                    className="text-slate-600 dark:text-slate-300"
                                 >
                                     {challenge}
                                 </li>
@@ -353,7 +360,7 @@ export default function ProjectModal({
 
                                 <li
                                     key={lesson}
-                                    className="text-gray-600 dark:text-gray-300"
+                                    className="text-slate-600 dark:text-slate-300"
                                 >
                                     {lesson}
                                 </li>
@@ -368,7 +375,7 @@ export default function ProjectModal({
 
                 {/* ================= Responsibilities ================= */}
 
-                <hr className="my-8 border-gray-200 dark:border-gray-700"/>
+                <hr className="my-8 border-slate-200 dark:border-slate-800"/>
 
                 {/* ================= Links ================= */}
 
@@ -410,8 +417,8 @@ export default function ProjectModal({
                                 px-4
                                 py-2
                                 transition-colors
-                                hover:bg-gray-100
-                                dark:hover:bg-gray-800
+                                hover:bg-slate-100
+                                dark:hover:bg-slate-800
                             "
                         >
                             <FaGithub size={18}/>
@@ -435,8 +442,8 @@ export default function ProjectModal({
                                 px-4
                                 py-2
                                 transition-colors
-                                hover:bg-gray-100
-                                dark:hover:bg-gray-800
+                                hover:bg-slate-100
+                                dark:hover:bg-slate-800
                             "
                         >
                             <ExternalLink size={18}/>
@@ -460,8 +467,8 @@ export default function ProjectModal({
                                 px-4
                                 py-2
                                 transition-colors
-                                hover:bg-gray-100
-                                dark:hover:bg-gray-800
+                                hover:bg-slate-100
+                                dark:hover:bg-slate-800
                             "
                         >
                             <Download size={18}/>

@@ -21,10 +21,11 @@ export default function Hero({ dict }: HeroProps) {
             id="home"
             className="
                 flex
-                min-h-[90vh]
                 scroll-mt-24
                 items-center
-                py-16
+                py-10
+                sm:py-14
+                lg:min-h-[90vh]
                 lg:py-0
             "
         >
@@ -34,9 +35,9 @@ export default function Hero({ dict }: HeroProps) {
                     flex
                     w-full
                     max-w-7xl
-                    flex-col-reverse
+                    flex-col
                     items-center
-                    gap-12
+                    gap-8
                     px-6
                     text-center
 
@@ -67,12 +68,13 @@ export default function Hero({ dict }: HeroProps) {
 
                     <motion.h1
                         className="
-                            mt-3
+                            mt-2
                             whitespace-pre-line
-                            text-5xl
+                            text-4xl
                             font-extrabold
                             tracking-tight
 
+                            sm:text-5xl
                             md:text-6xl
                             lg:text-7xl
                         "
@@ -85,11 +87,13 @@ export default function Hero({ dict }: HeroProps) {
 
                     <motion.h2
                         className="
-                            mt-5
-                            text-2xl
+                            mt-3
+                            text-xl
                             font-semibold
-                            leading-tight
+                            leading-snug
 
+                            sm:text-2xl
+                            md:mt-5
                             md:text-3xl
                             lg:text-4xl
                         "
@@ -102,10 +106,12 @@ export default function Hero({ dict }: HeroProps) {
 
                     <motion.p
                         className="
-                            mt-4
+                            mt-3
+                            text-[15px]
                             leading-7
                             text-slate-600
-                            dark:text-slate-400
+                            md:text-base
+                            dark:text-slate-300
                         "
                         initial={{ opacity: 0, y: 25 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -115,7 +121,7 @@ export default function Hero({ dict }: HeroProps) {
                     </motion.p>
 
                     <motion.div
-                        className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+                        className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
                         initial={{ opacity: 0, y: 25 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.55 }}
@@ -123,7 +129,7 @@ export default function Hero({ dict }: HeroProps) {
                         {dict.interests.map((interest) => (
                             <span
                                 key={interest}
-                                className="rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1.5 text-sm font-medium text-sky-800 dark:border-sky-900/60 dark:bg-sky-950/60 dark:text-sky-200"
+                                className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[13px] font-medium text-sky-800 sm:px-3.5 sm:py-1.5 sm:text-sm dark:border-sky-900/60 dark:bg-sky-950/60 dark:text-sky-200"
                             >
                                 {interest}
                             </span>
@@ -132,12 +138,12 @@ export default function Hero({ dict }: HeroProps) {
 
                     <motion.div
                         className="
-                            mt-8
+                            mt-6
                             flex
                             flex-wrap
                             items-center
                             justify-center
-                            gap-4
+                            gap-3
                             lg:justify-start
                         "
                         initial={{ opacity: 0, y: 25 }}
@@ -147,9 +153,13 @@ export default function Hero({ dict }: HeroProps) {
                         <a
                             href="#projects"
                             className="
+                                inline-flex
+                                min-h-[44px]
+                                items-center
+                                justify-center
                                 rounded-full
                                 bg-sky-600
-                                px-7
+                                px-6
                                 py-3
                                 text-sm
                                 font-semibold
@@ -165,10 +175,14 @@ export default function Hero({ dict }: HeroProps) {
                         <a
                             href="#about"
                             className="
+                                inline-flex
+                                min-h-[44px]
+                                items-center
+                                justify-center
                                 rounded-full
                                 border
                                 border-slate-300
-                                px-7
+                                px-6
                                 py-3
                                 text-sm
                                 font-semibold
@@ -222,20 +236,21 @@ export default function Hero({ dict }: HeroProps) {
                     className="
                     relative
 
-                    h-[320px]
-                    w-[260px]
+                    h-[220px]
+                    w-[176px]
 
                     overflow-hidden
-                    rounded-[2rem]
+                    rounded-[1.5rem]
                     shadow-xl
                     ring-1
                     ring-slate-200
 
-                    sm:h-[380px]
-                    sm:w-[300px]
+                    sm:h-[300px]
+                    sm:w-[240px]
 
                     lg:h-[520px]
                     lg:w-[400px]
+                    lg:rounded-[2rem]
 
                     dark:ring-slate-800
                 "
@@ -247,6 +262,7 @@ export default function Hero({ dict }: HeroProps) {
                         src="/images/profile.jpg"
                         alt="Edbert"
                         fill
+                        sizes="(max-width: 1024px) 240px, 400px"
                         className="object-cover object-top"
                     />
 

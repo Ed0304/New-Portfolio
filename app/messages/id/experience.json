@@ -1,6 +1,7 @@
 {
   "title": "Pengalaman",
   "present" : "Sekarang",
+  "viewAll": "Lihat semua pengalaman",
 
   "labels": {
     "type": "Jenis",
@@ -11,7 +12,8 @@
     "highlights": "Sorotan",
     "noScreenshots": "Tidak ada tangkapan layar",
     "previousImage": "Gambar sebelumnya",
-    "nextImage": "Gambar berikutnya"
+    "nextImage": "Gambar berikutnya",
+    "close": "Tutup"
   },
 
   "certLabels": {

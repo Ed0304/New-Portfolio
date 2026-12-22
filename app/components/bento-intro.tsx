@@ -7,6 +7,7 @@ import {
     Code2,
     Award,
     User,
+    ArrowRight,
 } from "lucide-react";
 import { dictionaries } from "../lib/getDictionary";
 
@@ -21,7 +22,7 @@ const cardClass =
     "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/60";
 
 const titleClass =
-    "flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
+    "flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300";
 
 const CERT_TYPES = ["Certification", "Sertifikasi", "資格", "证书"];
 
@@ -35,11 +36,11 @@ export default function BentoIntro({
 
     const stack = Array.from(
         new Set(projects.list.flatMap((project) => project.technologies))
-    ).slice(0, 18);
+    ).slice(0, 12);
 
     const achievements = experience.list
         .filter((item) => CERT_TYPES.includes(item.type))
-        .slice(0, 6);
+        .slice(0, 4);
 
     const fadeUp = (index: number) => ({
         initial: { opacity: 0, y: 24 },
@@ -54,9 +55,12 @@ export default function BentoIntro({
             aria-label={hero.aboutTitle}
             className="mx-auto max-w-6xl scroll-mt-24 px-6 py-10 lg:py-16"
         >
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
+                {hero.aboutTitle}
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {/* About */}
-                <motion.div {...fadeUp(0)} className={`${cardClass} md:col-span-2 lg:row-span-2`}>
+                <motion.div {...fadeUp(0)} className={`${cardClass} md:col-span-2 lg:col-span-1 lg:row-span-2`}>
                     <h3 className={titleClass}>
                         <User size={16} className="text-sky-600 dark:text-sky-400" />
                         {hero.aboutTitle}
@@ -67,13 +71,13 @@ export default function BentoIntro({
                     <p className="mt-1 font-medium text-slate-600 dark:text-slate-300">
                         {hero.title}
                     </p>
-                    <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+                    <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
                         {hero.description}
                     </p>
                 </motion.div>
 
                 {/* Interests */}
-                <motion.div {...fadeUp(1)} className={`${cardClass} lg:col-span-2`}>
+                <motion.div {...fadeUp(1)} className={cardClass}>
                     <h3 className={titleClass}>
                         <Lightbulb size={16} className="text-sky-600 dark:text-sky-400" />
                         {hero.interestsTitle}
@@ -91,7 +95,7 @@ export default function BentoIntro({
                 </motion.div>
 
                 {/* Education summary */}
-                <motion.div {...fadeUp(2)} className={`${cardClass} lg:col-span-2`}>
+                <motion.div {...fadeUp(2)} className={`${cardClass} flex flex-col`}>
                     <h3 className={titleClass}>
                         <GraduationCap size={16} className="text-sky-600 dark:text-sky-400" />
                         {education.title}
@@ -99,7 +103,7 @@ export default function BentoIntro({
                     <p className="mt-5 text-lg font-semibold">
                         {featuredEducation.name}
                     </p>
-                    <p className="mt-1 text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 text-slate-600 dark:text-slate-300">
                         {featuredEducation.degree}
                     </p>
                     {"award" in featuredEducation && featuredEducation.award && (
@@ -107,13 +111,20 @@ export default function BentoIntro({
                             🏅 {featuredEducation.award}
                         </p>
                     )}
-                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-500">
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                         {featuredEducation.period} • {featuredEducation.location}
                     </p>
+                    <a
+                        href="#education"
+                        className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-4 text-sm font-medium text-sky-700 transition-colors hover:text-sky-500 dark:text-sky-300 dark:hover:text-sky-400"
+                    >
+                        {education.viewAll}
+                        <ArrowRight size={16} />
+                    </a>
                 </motion.div>
 
                 {/* Technology stack */}
-                <motion.div {...fadeUp(3)} className={`${cardClass} lg:col-span-2`}>
+                <motion.div {...fadeUp(3)} className={cardClass}>
                     <h3 className={titleClass}>
                         <Code2 size={16} className="text-sky-600 dark:text-sky-400" />
                         {hero.stackTitle}
@@ -131,7 +142,7 @@ export default function BentoIntro({
                 </motion.div>
 
                 {/* Achievements */}
-                <motion.div {...fadeUp(4)} className={`${cardClass} lg:col-span-2`}>
+                <motion.div {...fadeUp(4)} className={`${cardClass} flex flex-col`}>
                     <h3 className={titleClass}>
                         <Award size={16} className="text-sky-600 dark:text-sky-400" />
                         {hero.achievementsTitle}
@@ -143,7 +154,7 @@ export default function BentoIntro({
                                     {item.name}
                                 </p>
                                 {"issuer" in item && item.issuer && (
-                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                                         {item.issuer}
                                         {"dateEarned" in item &&
                                             item.dateEarned &&
@@ -153,6 +164,13 @@ export default function BentoIntro({
                             </li>
                         ))}
                     </ul>
+                    <a
+                        href="#experience"
+                        className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-4 text-sm font-medium text-sky-700 transition-colors hover:text-sky-500 dark:text-sky-300 dark:hover:text-sky-400"
+                    >
+                        {experience.viewAll}
+                        <ArrowRight size={16} />
+                    </a>
                 </motion.div>
             </div>
         </section>

@@ -19,6 +19,11 @@
     "lessons": "学んだこと",
 
     "featured": "注目",
+    "featuredProjects": "注目のプロジェクト",
+    "allProjects": "すべてのプロジェクト",
+    "showAll": "すべてのプロジェクトを表示",
+    "showLess": "表示を減らす",
+    "moreTech": "他 {count} 件",
     "caseStudy": "ケーススタディ",
     "backToProjects": "プロジェクト一覧へ戻る",
     "close": "プロジェクトを閉じる",

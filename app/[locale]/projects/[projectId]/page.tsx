@@ -51,7 +51,7 @@ const bodyTextClass = "leading-7 text-slate-600 dark:text-slate-300";
 const chipClass =
     "rounded-full bg-slate-100 px-3 py-1 text-sm font-medium dark:bg-slate-800";
 const linkButtonClass =
-    "flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300";
+    "flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300";
 
 export default async function ProjectCaseStudy({
     params,
@@ -79,10 +79,10 @@ export default async function ProjectCaseStudy({
                 </Link>
 
                 <header className="mt-8">
-                    <h1 className="text-4xl font-bold tracking-tight">
+                    <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                         {project.name}
                     </h1>
-                    <p className="mt-2 text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-slate-600 dark:text-slate-300">
                         {project.category} • {project.year} • {project.role}
                     </p>
                     {"event" in project && project.event && (

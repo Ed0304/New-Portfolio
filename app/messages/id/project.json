@@ -19,6 +19,11 @@
     "lessons": "Pelajaran yang Dipetik",
 
     "featured": "Unggulan",
+    "featuredProjects": "Proyek Unggulan",
+    "allProjects": "Semua Proyek",
+    "showAll": "Tampilkan semua proyek",
+    "showLess": "Tampilkan lebih sedikit",
+    "moreTech": "+{count} lainnya",
     "caseStudy": "Studi Kasus",
     "backToProjects": "Kembali ke Proyek",
     "close": "Tutup proyek",

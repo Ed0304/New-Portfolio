@@ -33,14 +33,14 @@ export default function Footer({ dict }: FooterProps) {
                 <div className="text-center">
                     <h3 className="text-xl font-semibold">{dict.tagline}</h3>
 
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                         {dict.subtagline}
                     </p>
                 </div>
 
                 {/* Socials */}
 
-                <div className="flex items-center gap-8 text-3xl">
+                <div className="flex items-center gap-4 text-3xl">
                     <Link
                         href="https://github.com/Ed0304"
                         target="_blank"
@@ -48,6 +48,11 @@ export default function Footer({ dict }: FooterProps) {
                         title="GitHub"
                         aria-label="GitHub"
                         className="
+                            flex
+                            h-12
+                            w-12
+                            items-center
+                            justify-center
                             transition-all
                             duration-200
                             hover:-translate-y-1
@@ -64,6 +69,11 @@ export default function Footer({ dict }: FooterProps) {
                         title="LinkedIn"
                         aria-label="LinkedIn"
                         className="
+                            flex
+                            h-12
+                            w-12
+                            items-center
+                            justify-center
                             transition-all
                             duration-200
                             hover:-translate-y-1
@@ -78,6 +88,11 @@ export default function Footer({ dict }: FooterProps) {
                         title="Email"
                         aria-label="Email"
                         className="
+                            flex
+                            h-12
+                            w-12
+                            items-center
+                            justify-center
                             transition-all
                             duration-200
                             hover:-translate-y-1
@@ -90,7 +105,7 @@ export default function Footer({ dict }: FooterProps) {
 
                 {/* Copyright */}
 
-                <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+                <p className="text-center text-sm text-slate-600 dark:text-slate-300">
                     © 2026 Edbert Taidy. {dict.rights}
                 </p>
             </div>

@@ -19,6 +19,11 @@
     "lessons": "What I Learned",
 
     "featured": "Featured",
+    "featuredProjects": "Featured Projects",
+    "allProjects": "All Projects",
+    "showAll": "Show all projects",
+    "showLess": "Show fewer",
+    "moreTech": "+{count} more",
     "caseStudy": "Case Study",
     "backToProjects": "Back to Projects",
     "close": "Close project",

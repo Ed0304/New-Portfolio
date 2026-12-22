@@ -99,7 +99,7 @@ export default function Header({ dict }: HeaderProps) {
                 >
                     <span className="text-sky-600 dark:text-sky-400">◈</span>
                     <span className="xl:hidden">ET</span>
-                    <span className="hidden font-semibold text-slate-500 xl:inline dark:text-slate-400">
+                    <span className="hidden font-semibold text-slate-600 xl:inline dark:text-slate-300">
                         Edbert Taidy
                     </span>
                 </Link>
@@ -191,6 +191,9 @@ export default function Header({ dict }: HeaderProps) {
                             aria-haspopup="listbox"
                             aria-label={dict.language}
                             className="
+                                inline-flex
+                                min-h-[44px]
+                                items-center
                                 rounded-full
                                 px-3
                                 py-2
@@ -294,13 +297,13 @@ export default function Header({ dict }: HeaderProps) {
                 >
                     {/* Navigation */}
 
-                    <nav className="flex flex-col gap-4 text-sm font-medium">
+                    <nav className="flex flex-col gap-1 text-sm font-medium">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="transition hover:text-sky-600 dark:hover:text-sky-400"
+                                className="block py-2.5 transition hover:text-sky-600 dark:hover:text-sky-400"
                             >
                                 {link.label}
                             </Link>

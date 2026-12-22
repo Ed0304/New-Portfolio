@@ -35,7 +35,7 @@ export default function ScreenshotCarousel({
 
     if (screenshots.length === 0) {
         return (
-            <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-100 text-sm text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+            <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-100 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 {emptyLabel}
             </div>
         );

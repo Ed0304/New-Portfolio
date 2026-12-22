@@ -46,7 +46,7 @@ export default function ContactForm({dict}:ContactProps) {
     return (
         <section
             id="contact"
-            className="mx-auto max-w-3xl scroll-mt-24 px-6 py-24"
+            className="mx-auto max-w-3xl scroll-mt-24 px-6 py-16 sm:py-24"
         >
            <motion.div
             initial={{
@@ -78,15 +78,15 @@ export default function ContactForm({dict}:ContactProps) {
                 sm:p-8
             "
             >
-                <h2 className="text-4xl font-bold">
+                <h2 className="text-3xl font-bold sm:text-4xl">
                     {dict.title}
                 </h2>
 
                 <p
                     className="
                         mt-3
-                        text-zinc-600
-                        dark:text-zinc-400
+                        text-slate-600
+                        dark:text-slate-300
                     "
                 >
                     {dict.greeting}
@@ -244,6 +244,7 @@ export default function ContactForm({dict}:ContactProps) {
                         <button
                             type="submit"
                             className="
+                                min-h-[44px]
                                 rounded-xl
                                 bg-sky-600
                                 px-6
@@ -261,8 +262,8 @@ export default function ContactForm({dict}:ContactProps) {
                         <span
                             className="
                                 text-sm
-                                text-zinc-500
-                                dark:text-zinc-400
+                                text-slate-600
+                                dark:text-slate-300
                             "
                         >
                             {result}

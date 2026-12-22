@@ -1,6 +1,7 @@
 {
   "title": "Experiences",
   "present" : "Present",
+  "viewAll": "View all experience",
 
   "labels": {
     "type": "Type",
@@ -11,7 +12,8 @@
     "highlights": "Highlights",
     "noScreenshots": "No screenshots available",
     "previousImage": "Previous image",
-    "nextImage": "Next image"
+    "nextImage": "Next image",
+    "close": "Close"
   },
 
   "certLabels": {
