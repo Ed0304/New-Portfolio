@@ -21,6 +21,238 @@
 
   "list": [
     {
+      "id": "rangkai",
+
+      "featured": true,
+      "year": 2026,
+      "category": "AI Accessibility Application",
+      "role": "Full-Stack Developer",
+
+      "name": "Rangkai",
+
+      "description": "An accessibility web app that translates BISINDO (Indonesian Sign Language) gestures captured on webcam into editable Indonesian text, which users can then send to their own Telegram chat.",
+
+      "thumbnail": "/images/rangkai.png",
+
+      "screenshots": [
+        "/images/rangkai.png"
+      ],
+
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Express.js",
+        "FastAPI",
+        "Python",
+        "PyTorch",
+        "ResNet18"
+      ],
+
+      "services": [
+        "Firebase",
+        "Telegram Bot API"
+      ],
+
+      "links": {
+        "github": "https://github.com/Ed0304/Rangkai",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "Rangkai — From Sign to Text is a final project built for RuangGuru's AI Engineering Bootcamp. It helps bridge communication between BISINDO (Bahasa Isyarat Indonesia) users and people who communicate through conventional messaging: a user performs a BISINDO gesture in front of a webcam, Rangkai recognizes it with a ResNet18 model, and the recognized word becomes editable Indonesian text that can be sent to the user's own Telegram chat. It is positioned as an additional communication option, not a replacement for sign language interpreters.",
+
+        "problem": "BISINDO users communicate through sign, while most everyday messaging assumes text. Without an interpreter present, a signed message cannot be sent to someone over chat — and continuous sign translation is far beyond a bootcamp-scale model, so the practical challenge is recognizing isolated signs reliably enough to be useful.",
+
+        "solution": "Built a three-service system: a Next.js frontend (Translation Studio, message composer, references, auth), an Express API owning Firebase Auth and Firestore data, Telegram pairing, and delivery, and a FastAPI recognition service running an ImageNet-pretrained ResNet18 over 16 frames per clip. Users record a gesture clip in webcam clip mode or continuous live mode, or upload a video (MP4/WebM/MOV, up to 50 MB), review the predicted word and confidence, compose and edit messages, save them to their account, and deliver text to their own Telegram DM through a one-time pairing link. The messaging layer never stores or logs message bodies, and the Telegram bot token lives only in the backend environment.",
+
+        "features": [
+          "🤟 Webcam Translation Studio — record BISINDO gestures in clip or continuous live mode, or upload MP4/WebM/MOV video (up to 50 MB).",
+          "🧠 ResNet18 recognition — an ImageNet-pretrained model classifying 16 frames per clip across a 32-word isolated BISINDO vocabulary, with confidence scores.",
+          "✍️ Message composer — append predictions, edit freely, undo, save messages to your account, and review saved history.",
+          "💬 Telegram delivery — link Telegram once via a secure pairing flow, then send confirmed text to your own DM through one shared bot.",
+          "📚 References page — a recorded reference clip for each of the 32 starter words (greetings, questions, colors, family, times of day).",
+          "🌐 Bilingual interface — full English and Indonesian UI with a toggle."
+        ],
+
+        "challenges": [
+          "Training a usable isolated-sign classifier from a small student-built dataset: a 32-class ResNet18 baseline whose quality bounds the whole experience.",
+          "Making webcam capture reliable enough for recognition — clip vs. continuous live modes with consistent frame sampling.",
+          "Designing honestly around isolated words: predictions are editable suggestions, never presented as full BISINDO translation.",
+          "Wiring secure Telegram pairing and delivery (webhooks, UID-to-chat mapping) without ever storing or logging message bodies."
+        ],
+
+        "lessons": [
+          "Learned the full path from dataset and training to a served model: ResNet18 fine-tuning, evaluation artifacts, and confidence diagnostics.",
+          "Gained experience splitting a system across a Next.js frontend, Express API, and a Python inference service.",
+          "Improved my understanding of accessibility-first framing — a tool as an additional option, with honest limits stated up front.",
+          "Practiced secure third-party integration: pairing flows, backend-only credentials, and no-logging guarantees for message content."
+        ]
+      },
+
+      "event": {
+        "name": "RuangGuru AI Engineering Bootcamp",
+        "track": "Final Project"
+      }
+    },
+    {
+      "id": "opporcheck",
+
+      "featured": true,
+      "year": 2026,
+      "category": "AI Decision Support",
+      "role": "Full-Stack Developer",
+
+      "name": "OpporCheck",
+
+      "description": "An AI decision-support workspace that helps people evaluate overseas employment opportunities by comparing recruitment promises against employment documents, checking official sources, and surfacing what is missing or unclear — before they sign or pay.",
+
+      "thumbnail": "/images/opporcheck.png",
+
+      "screenshots": [
+        "/images/opporcheck.png"
+      ],
+
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Firebase AI Logic",
+        "Firestore",
+        "FastAPI",
+        "Python",
+        "PaddleOCR"
+      ],
+
+      "services": [
+        "Firebase",
+        "Vercel",
+        "Railway"
+      ],
+
+      "links": {
+        "github": "https://github.com/Ed0304/OpporCheck",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "OpporCheck is an AI-powered decision-support workspace built for the #BuildHybridAI 2026 Hackathon. It helps people considering overseas employment understand a job opportunity before signing anything or paying any fee: what was promised in job ads and recruiter messages, what the employment documents actually say, and what still needs clarification. OpporCheck is deliberately not a scam detector, employer verification authority, or legal advice service — it shows what is claimed, what is missing, and what conflicts, so users can ask better questions.",
+
+        "problem": "Overseas job seekers often receive promises through ads and chat messages, then sign contracts they cannot easily compare against those promises. Conflicting salary, hours, accommodation, or fee terms are easy to miss across separate documents, and personal documents can contain sensitive identifiers that should never be sent to an AI service unchecked.",
+
+        "solution": "Built a workspace with two analysis flows — Opportunity Review for a single posting and Promise-to-Paper comparison across multiple documents — plus evidence research against corridor-specific official sources. A mandatory, fully local Privacy Check detects personal identifiers before anything reaches AI analysis or storage. AI runs on-device first with cloud fallback through Firebase AI Logic, and the UI reports honestly where processing ran. A stateless FastAPI backend handles PDF extraction and OCR (native text first, per-page PaddleOCR fallback) and official-source retrieval without storing documents or calling AI models.",
+
+        "features": [
+          "🔍 Promise-to-Paper comparison across job ads, recruiter messages, offer letters, contracts, and fee invoices, with verbatim excerpts and page attribution.",
+          "🧾 Opportunity review extracting occupation, employer, salary, destination, and employment type, with concerns, missing information, and follow-up questions.",
+          "🏛️ Evidence research against official sources for nine employment corridors, with freshness status and attribution-checked findings.",
+          "🔐 Mandatory local Privacy Check detecting passports, IDs, contacts, and financial identifiers across 7 locales before analysis or storage.",
+          "📄 Document intake for text and scanned PDFs, JPG/PNG images, and pasted text, with explicit per-page extraction outcomes.",
+          "💻 Hybrid inference via Firebase AI Logic — on-device first, cloud fallback, with honest reporting of where processing ran.",
+          "🔥 Per-user investigations and saved comparison reports stored in Firestore with owner-scoped access."
+        ],
+
+        "challenges": [
+          "Designing comparisons that report consistent terms, discrepancies, and unaddressed promises neutrally — clarification prompts, not fraud verdicts.",
+          "Handling scanned documents reliably: native text first, per-page OCR fallback, and explicit failure reporting instead of silent gaps.",
+          "Running PII detection entirely on-device across multiple locales so unapproved content never reaches AI analysis or storage.",
+          "Keeping a stateless document backend that verifies Firebase tokens, stores nothing, and never calls an AI model."
+        ],
+
+        "lessons": [
+          "Learned to frame AI output as decision support with evidence and attribution, not definitive verdicts.",
+          "Gained experience with hybrid on-device/cloud inference and honestly reporting where processing ran.",
+          "Improved my understanding of privacy-first design: local checks and approval gates before any AI call.",
+          "Strengthened document pipeline skills across PDF extraction, OCR fallbacks, and official-source retrieval."
+        ]
+      },
+
+      "event": {
+        "name": "#BuildHybridAI 2026 Hackathon"
+      }
+    },
+    {
+      "id": "cardvault",
+
+      "featured": true,
+      "year": 2026,
+      "category": "Personal Knowledge Management",
+      "role": "Full-Stack Developer",
+
+      "name": "CardVault",
+
+      "description": "An AI-powered personal knowledge catalog inspired by traditional library card catalogs. Save text or a URL once, and CardVault catalogs it into a knowledge card with a summary, subjects, and keywords — ready to rediscover through keyword and semantic search.",
+
+      "thumbnail": "/images/cardvault.png",
+
+      "screenshots": [
+        "/images/cardvault.png"
+      ],
+
+      "technologies": [
+        "Nuxt 4",
+        "Vue 3",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "Prisma",
+        "PostgreSQL",
+        "pgvector",
+        "Python",
+        "FastAPI"
+      ],
+
+      "services": [],
+
+      "links": {
+        "github": "https://github.com/Ed0304/CardVault",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "CardVault is an AI-powered personal knowledge management system built for the Kiroween Hackathon (Resurrection category). Inspired by traditional physical library card catalogs, it revives the card catalog through modern web technology: every saved item becomes a knowledge card with three independent layers — the original source, your personal notes, and an AI-generated catalog entry. CardVault is a private personal knowledge management system, not a bookmarking tool, social network, or public archive.",
+
+        "problem": "Useful information saved from the web is easy to lose: bookmarks pile up without summaries, subjects, or any way to rediscover them by meaning. Traditional collections are hard to search, while social bookmarking platforms are built for sharing rather than private, personal knowledge.",
+
+        "solution": "Built a system where each card keeps its original source immutable, leaves personal annotations under the user's control, and lets AI generate — but never overwrite — a summary, subjects, keywords, and embeddings. Text and public URLs are ingested into cards, organized with collections and tags, and rediscovered through keyword search, natural-language semantic search over pgvector embeddings, and related-card discovery. A Nuxt 4 frontend talks only to an Express.js API backed by Prisma and PostgreSQL; an internal Python FastAPI service handles LLM cataloging and embeddings without touching the database directly.",
+
+        "features": [
+          "🗂️ AI cataloging that automatically generates a summary, subjects, and keywords for every saved item.",
+          "🔗 Save from text or a public URL, with content extracted and preserved as an immutable original source.",
+          "📝 Personal annotations kept separate from the AI catalog, so notes are never overwritten by generated metadata.",
+          "🏷️ Collections and tags for organizing cards into named groups.",
+          "🔍 Keyword search across titles, content, and keywords.",
+          "🧠 Semantic search with natural-language queries powered by vector similarity over pgvector embeddings.",
+          "🔗 Related knowledge cards surfaced from conceptual similarity within your vault."
+        ],
+
+        "challenges": [
+          "Designing a three-layer card model where AI metadata can be edited without ever overwriting the original source or personal notes.",
+          "Separating responsibilities across three services: Nuxt frontend, Express API, and an internal FastAPI AI service that never touches the database.",
+          "Combining relational data and vector embeddings in a single PostgreSQL instance with pgvector.",
+          "Extracting and preserving useful content from arbitrary public URLs while keeping ingestion reliable."
+        ],
+
+        "lessons": [
+          "Learned to design AI metadata as an editable layer that respects user content instead of replacing it.",
+          "Gained experience splitting a system into a public API and an internal AI service with clear boundaries.",
+          "Improved my understanding of semantic search with embeddings stored alongside relational data in PostgreSQL.",
+          "Practiced spec-driven development with documented requirements, designs, and tasks for each feature."
+        ]
+      },
+
+      "event": {
+        "name": "Kiroween Hackathon",
+        "track": "Resurrection"
+      }
+    },
+    {
       "id": "roborally",
 
       "featured": true,

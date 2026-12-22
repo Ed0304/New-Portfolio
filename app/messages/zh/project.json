@@ -21,6 +21,238 @@
 
   "list": [
         {
+          "id": "rangkai",
+
+          "featured": true,
+          "year": 2026,
+          "category": "AI 无障碍应用",
+          "role": "全栈开发者",
+
+          "name": "Rangkai",
+
+          "description": "一款无障碍 Web 应用，可将网络摄像头捕捉的 BISINDO（印度尼西亚手语）手势翻译为可编辑的印度尼西亚语文本，并发送到用户自己的 Telegram 聊天中。",
+
+          "thumbnail": "/images/rangkai.png",
+
+          "screenshots": [
+            "/images/rangkai.png"
+          ],
+
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Express.js",
+            "FastAPI",
+            "Python",
+            "PyTorch",
+            "ResNet18"
+          ],
+
+          "services": [
+            "Firebase",
+            "Telegram Bot API"
+          ],
+
+          "links": {
+            "github": "https://github.com/Ed0304/Rangkai",
+            "demo": "",
+            "download": null
+          },
+
+          "details": {
+            "overview": "Rangkai——From Sign to Text 是为 RuangGuru AI 工程训练营开发的结业项目。它致力于在 BISINDO（印度尼西亚手语）使用者与通过常规消息沟通的人群之间架起桥梁：用户在网络摄像头前做出 BISINDO 手势，Rangkai 用 ResNet18 模型识别该手势，识别出的词语成为可编辑的印度尼西亚语文本，并可发送到用户自己的 Telegram 聊天中。该项目定位为一种额外的沟通方式，而非手语译员的替代品。",
+
+            "problem": "BISINDO 使用者以手势沟通，而大多数日常消息以文字为媒介。没有译员在场时，手势消息无法通过聊天发送给对方——而连续手语翻译远超训练营规模模型的范围，因此实际的挑战是：让孤立手势的识别达到足够可靠、真正可用的程度。",
+
+            "solution": "构建了三服务系统：Next.js 前端（Translation Studio、消息编辑器、参考页、认证）、Express API（管理 Firebase Auth 与 Firestore 数据、Telegram 配对与投递），以及运行 ImageNet 预训练 ResNet18 的 FastAPI 识别服务（每段视频采样 16 帧）。用户可用摄像头录制手势片段（片段模式或连续实时模式），也可上传视频（MP4/WebM/MOV，最大 50 MB），查看预测词语与置信度，编辑组合消息并保存到账户，最后通过一次性配对链接将确认后的文本发送至自己的 Telegram 私聊。消息层从不存储或记录消息正文，Telegram 机器人令牌仅存在于后端环境变量中。",
+
+            "features": [
+              "🤟 网络摄像头 Translation Studio——以片段模式或连续实时模式录制 BISINDO 手势，或上传 MP4/WebM/MOV 视频（最大 50 MB）。",
+              "🧠 ResNet18 识别——ImageNet 预训练模型对每段视频的 16 帧进行分类，覆盖 32 个孤立 BISINDO 词汇，并提供置信度。",
+              "✍️ 消息编辑器——追加预测结果、自由编辑、撤销、保存消息到账户并查看历史记录。",
+              "💬 Telegram 投递——通过安全的配对流程一次性关联 Telegram，即可经共享机器人将确认文本发送至自己的私聊。",
+              "📚 参考页——32 个入门词汇（问候、疑问、颜色、家庭、时段）各自附有录制的参考片段。",
+              "🌐 双语界面——完整的英语与印度尼西亚语 UI 及切换开关。"
+            ],
+
+            "challenges": [
+              "用自建小规模数据集训练可用的孤立手势分类器：32 类 ResNet18 基线模型，其质量决定了整体体验上限。",
+              "让摄像头采集足够可靠以支撑识别——片段模式与连续模式需保持一致的抽帧策略。",
+              "诚实地围绕孤立词语设计：预测结果始终是可编辑的建议，从不宣称为完整的 BISINDO 翻译。",
+              "安全实现 Telegram 配对与投递（Web 钩子、用户 ID 到聊天 ID 的映射），同时不存储、不记录任何消息正文。"
+            ],
+
+            "lessons": [
+              "走通了从数据集与训练到模型上线的完整路径：ResNet18 微调、评估工件与置信度诊断。",
+              "积累了将系统拆分为 Next.js 前端、Express API 与 Python 推理服务的经验。",
+              "深化了无障碍优先的定位意识——工具是补充选项，并应在开头就诚实声明其局限。",
+              "实践了安全的第三方集成：配对流程、仅后端保存的凭证，以及消息内容不记录的保障。"
+            ]
+          },
+
+          "event": {
+            "name": "RuangGuru AI Engineering Bootcamp",
+            "track": "Final Project"
+          }
+        },
+        {
+          "id": "opporcheck",
+
+          "featured": true,
+          "year": 2026,
+          "category": "AI 决策支持应用",
+          "role": "全栈开发者",
+
+          "name": "OpporCheck",
+
+          "description": "一款 AI 驱动的决策支持工作台，帮助用户评估海外就业机会：将招聘承诺与雇佣文件进行比对、核查官方信息来源，并清晰呈现缺失或不明确的内容——在签署任何文件或支付任何费用之前。",
+
+          "thumbnail": "/images/opporcheck.png",
+
+          "screenshots": [
+            "/images/opporcheck.png"
+          ],
+
+          "technologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Firebase AI Logic",
+            "Firestore",
+            "FastAPI",
+            "Python",
+            "PaddleOCR"
+          ],
+
+          "services": [
+            "Firebase",
+            "Vercel",
+            "Railway"
+          ],
+
+          "links": {
+            "github": "https://github.com/Ed0304/OpporCheck",
+            "demo": "",
+            "download": null
+          },
+
+          "details": {
+            "overview": "OpporCheck 是一款为 #BuildHybridAI 2026 黑客马拉松开发的 AI 驱动决策支持工作台。它帮助考虑海外就业的人士在签署任何文件或支付任何费用之前全面理解一个工作机会：招聘广告和招聘方消息中承诺了什么、雇佣文件实际写了什么，以及哪些内容仍需澄清。OpporCheck 明确定位为决策支持工具，而不是诈骗检测器、雇主核查机构或法律与移民咨询服务——它呈现哪些内容被声称、哪些内容缺失、哪些内容相互冲突，从而帮助用户提出更好的问题。",
+
+            "problem": "海外求职者常通过广告和聊天消息接收承诺，随后签署的合同却难以与这些承诺逐项比对。工资、工时、住宿或费用等条款在多份文件之间的差异容易被忽视，而个人文件还可能包含不应未经检查就发送给 AI 服务的敏感身份信息。",
+
+            "solution": "构建了包含两条分析流程的工作台——针对单个岗位的机会审查（Opportunity Review）和跨多份文件的承诺对照（Promise-to-Paper），并辅以针对各就业通道官方来源的证据研究。强制性的、完全在本地运行的隐私检查（Privacy Check）会在任何内容进入 AI 分析或存储之前检测个人标识符。AI 优先在设备端运行，并通过 Firebase AI Logic 回退至云端，界面会如实报告实际的处理位置。无状态的 FastAPI 后端负责 PDF 提取与 OCR（优先原生文本，逐页回退到 PaddleOCR）以及官方来源检索，不存储文档，也不调用 AI 模型。",
+
+            "features": [
+              "🔍 Promise-to-Paper 对照：跨招聘广告、招聘方消息、录用信、雇佣合同和费用发票进行比对，并附原文引用与页码标注。",
+              "🧾 机会审查：提取职业、雇主、薪资、目的地和雇佣类型，并给出关注点、缺失信息和后续问题。",
+              "🏛️ 证据研究：针对九个就业通道的官方来源进行核查，附信息新鲜度状态和经来源验证的结论。",
+              "🔐 强制性本地 Privacy Check：在分析或存储之前，跨 7 个区域设置检测护照、证件、联系方式和金融标识符。",
+              "📄 文档摄入：支持文本与扫描 PDF、JPG/PNG 图片及粘贴文本，并逐页明确报告提取结果。",
+              "💻 混合推理：通过 Firebase AI Logic 实现设备端优先、云端回退，并如实报告处理实际运行位置。",
+              "🔥 基于 Firestore 的按用户隔离的调查记录与已保存对照报告。"
+            ],
+
+            "challenges": [
+              "以中立方式呈现一致条款、差异和未兑现承诺——给出澄清提示而非欺诈结论，这需要谨慎的呈现设计。",
+              "可靠地处理扫描文档：优先原生文本、逐页 OCR 回退，并明确报告失败而非静默留空。",
+              "在多区域环境中完全本地运行 PII 检测，确保未经批准的内容永不进入 AI 分析或存储。",
+              "维护无状态的文档后端：仅验证 Firebase Token、不存储任何内容、从不调用 AI 模型。"
+            ],
+
+            "lessons": [
+              "学会将 AI 输出框架化为附证据与标注的决策支持，而非确定性结论。",
+              "积累了设备端与云端混合推理经验，并学会如实报告处理位置。",
+              "加深了对隐私优先设计的理解：在任何 AI 调用之前设置本地检查与审批关卡。",
+              "强化了文档处理管线技能，包括 PDF 提取、OCR 回退和官方来源检索。"
+            ]
+          },
+
+          "event": {
+            "name": "#BuildHybridAI 2026 Hackathon"
+          }
+        },
+        {
+          "id": "cardvault",
+
+          "featured": true,
+          "year": 2026,
+          "category": "个人知识管理应用",
+          "role": "全栈开发者",
+
+          "name": "CardVault",
+
+          "description": "一款受传统图书馆卡片目录启发的 AI 个人知识目录应用。保存一次文本或 URL，CardVault 即可将其编目为带有摘要、主题和关键词的知识卡片，并可通过关键词搜索与语义搜索重新发现。",
+
+          "thumbnail": "/images/cardvault.png",
+
+          "screenshots": [
+            "/images/cardvault.png"
+          ],
+
+          "technologies": [
+            "Nuxt 4",
+            "Vue 3",
+            "TypeScript",
+            "Tailwind CSS",
+            "Node.js",
+            "Express.js",
+            "Prisma",
+            "PostgreSQL",
+            "pgvector",
+            "Python",
+            "FastAPI"
+          ],
+
+          "services": [],
+
+          "links": {
+            "github": "https://github.com/Ed0304/CardVault",
+            "demo": "",
+            "download": null
+          },
+
+          "details": {
+            "overview": "CardVault 是一款为 Kiroween 黑客马拉松（Resurrection 类别）开发的 AI 个人知识管理系统。灵感源自传统图书馆卡片目录，它以现代 Web 技术复兴卡片目录：每条保存的内容都会成为一张知识卡片，包含三个独立层级——原始来源、个人笔记和 AI 生成的编目信息。CardVault 是私密的个人知识管理系统，而非书签工具、社交网络或公开档案馆。",
+
+            "problem": "从网络保存的有用信息很容易丢失：书签堆积却没有摘要、主题，也无法按语义重新找回。传统收藏难以搜索，而社交书签平台的设计目的是分享，并不适合私密的个人知识管理。",
+
+            "solution": "构建的系统中，每张卡片的原始来源保持不可变，个人注释完全由用户掌控，AI 则生成摘要、主题、关键词和向量嵌入——但从不覆盖原有内容。文本与公开 URL 被摄入为卡片，通过收藏夹与标签组织，并可通过关键词搜索、基于 pgvector 向量嵌入的自然语言语义搜索以及相关卡片发现重新找回。Nuxt 4 前端仅与 Express.js API 通信，该 API 由 Prisma 与 PostgreSQL 支撑；内部的 Python FastAPI 服务负责 LLM 编目与向量生成，且不直接操作数据库。",
+
+            "features": [
+              "🗂️ AI 编目：为每条保存内容自动生成摘要、主题和关键词。",
+              "🔗 支持从文本或公开 URL 保存，提取的内容作为不可变的原始来源完整保留。",
+              "📝 个人注释与 AI 编目相互独立，笔记不会被生成元数据覆盖。",
+              "🏷️ 通过收藏夹与标签将卡片组织为命名分组。",
+              "🔍 跨标题、内容与关键词的关键词搜索。",
+              "🧠 语义搜索：以自然语言查询，基于 pgvector 向量相似度实现。",
+              "🔗 基于概念相似度，从个人卡片库中发现相关知识卡片。"
+            ],
+
+            "challenges": [
+              "设计三层卡片模型，使 AI 元数据可编辑，同时永不覆盖原始来源与个人笔记。",
+              "划分三个服务的职责边界：Nuxt 前端、Express API 与不直接触碰数据库的内部 FastAPI AI 服务。",
+              "在单个 PostgreSQL 实例中用 pgvector 同时承载关系型数据与向量嵌入。",
+              "从任意公开 URL 中可靠地提取并保留有用内容，同时保证摄入流程稳定。"
+            ],
+
+            "lessons": [
+              "学会将 AI 元数据设计为可编辑的附加层，尊重用户内容而非取而代之。",
+              "积累了拆分系统为公开 API 与内部 AI 服务、明确职责边界的经验。",
+              "加深了对语义搜索的理解：向量嵌入与关系型数据同存于 PostgreSQL。",
+              "实践了规范驱动开发，为每项功能编写需求、设计与任务文档。"
+            ]
+          },
+
+          "event": {
+            "name": "Kiroween Hackathon",
+            "track": "Resurrection"
+          }
+        },
+        {
           "id": "roborally",
 
           "featured": true,

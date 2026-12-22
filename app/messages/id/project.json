@@ -21,6 +21,238 @@
 
   "list": [
     {
+      "id": "rangkai",
+
+      "featured": true,
+      "year": 2026,
+      "category": "Aplikasi Aksesibilitas AI",
+      "role": "Pengembang Full-Stack",
+
+      "name": "Rangkai",
+
+      "description": "Aplikasi web aksesibilitas yang menerjemahkan gestur BISINDO (Bahasa Isyarat Indonesia) dari webcam menjadi teks Bahasa Indonesia yang dapat diedit, lalu dikirim ke chat Telegram milik pengguna sendiri.",
+
+      "thumbnail": "/images/rangkai.png",
+
+      "screenshots": [
+        "/images/rangkai.png"
+      ],
+
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Express.js",
+        "FastAPI",
+        "Python",
+        "PyTorch",
+        "ResNet18"
+      ],
+
+      "services": [
+        "Firebase",
+        "Telegram Bot API"
+      ],
+
+      "links": {
+        "github": "https://github.com/Ed0304/Rangkai",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "Rangkai — From Sign to Text adalah proyek akhir yang dibangun untuk AI Engineering Bootcamp RuangGuru. Aplikasi ini membantu menjembatani komunikasi antara pengguna BISINDO (Bahasa Isyarat Indonesia) dan orang-orang yang berkomunikasi melalui pesan konvensional: pengguna melakukan gestur BISINDO di depan webcam, Rangkai mengenalinya dengan model ResNet18, dan kata yang dikenali menjadi teks Bahasa Indonesia yang dapat diedit, lalu dikirim ke chat Telegram milik pengguna sendiri. Rangkai diposisikan sebagai pilihan komunikasi tambahan, bukan pengganti juru bahasa isyarat.",
+
+        "problem": "Pengguna BISINDO berkomunikasi melalui isyarat, sementara sebagian besar pesan sehari-hari berbasis teks. Tanpa juru bahasa isyarat, pesan isyarat tidak dapat dikirim kepada seseorang melalui chat — dan terjemahan isyarat berkelanjutan jauh melampaui skala model bootcamp, sehingga tantangan praktisnya adalah mengenali isyarat terisolasi secara cukup andal untuk benar-benar berguna.",
+
+        "solution": "Membangun sistem tiga layanan: frontend Next.js (Translation Studio, message composer, references, auth), API Express yang mengelola data Firebase Auth dan Firestore, pairing Telegram, dan pengiriman, serta layanan pengenalan FastAPI yang menjalankan ResNet18 pretrained ImageNet atas 16 frame per klip. Pengguna merekam klip gestur dalam mode clip webcam atau live berkelanjutan, atau mengunggah video (MP4/WebM/MOV, hingga 50 MB), meninjau kata prediksi dan tingkat kepercayaannya, menyusun dan mengedit pesan, menyimpannya ke akun, lalu mengirim teks ke DM Telegram milik sendiri melalui tautan pairing satu kali. Lapisan messaging tidak pernah menyimpan atau mencatat isi pesan, dan token bot Telegram hanya berada di environment backend.",
+
+        "features": [
+          "🤟 Translation Studio webcam — rekam gestur BISINDO dalam mode clip atau live berkelanjutan, atau unggah video MP4/WebM/MOV (hingga 50 MB).",
+          "🧠 Pengenalan ResNet18 — model pretrained ImageNet yang mengklasifikasikan 16 frame per klip untuk kosakata BISINDO terisolasi sebanyak 32 kata, lengkap dengan skor kepercayaan.",
+          "✍️ Message composer — tambahkan prediksi, edit dengan bebas, undo, simpan pesan ke akun Anda, dan tinjau riwayat tersimpan.",
+          "💬 Pengiriman Telegram — hubungkan Telegram satu kali melalui pairing aman, lalu kirim teks yang telah dikonfirmasi ke DM milik sendiri melalui satu bot bersama.",
+          "📚 Halaman referensi — klip referensi untuk setiap 32 kata awal (sapaan, pertanyaan, warna, keluarga, waktu dalam sehari).",
+          "🌐 Antarmuka dua bahasa — UI Bahasa Inggris dan Bahasa Indonesia lengkap dengan toggle."
+        ],
+
+        "challenges": [
+          "Melatih classifier isyarat terisolasi yang dapat digunakan dari dataset kecil buatan mahasiswa: baseline ResNet18 32 kelas yang kualitasnya menentukan seluruh pengalaman.",
+          "Membuat perekaman webcam cukup andal untuk pengenalan — mode clip vs. live berkelanjutan dengan sampling frame yang konsisten.",
+          "Merancang secara jujur di sekitar kata-kata terisolasi: prediksi adalah saran yang dapat diedit, tidak pernah disajikan sebagai terjemahan BISINDO penuh.",
+          "Menghubungkan pairing dan pengiriman Telegram yang aman (webhook, pemetaan UID ke chat) tanpa pernah menyimpan atau mencatat isi pesan."
+        ],
+
+        "lessons": [
+          "Mempelajari jalur lengkap dari dataset dan pelatihan hingga model yang disajikan: fine-tuning ResNet18, artefak evaluasi, dan diagnostik kepercayaan.",
+          "Mendapatkan pengalaman memecah sistem menjadi frontend Next.js, API Express, dan layanan inferensi Python.",
+          "Meningkatkan pemahaman tentang pembingkaian yang mengutamakan aksesibilitas — alat sebagai pilihan tambahan, dengan batasan yang dinyatakan secara jujur sejak awal.",
+          "Menerapkan integrasi pihak ketiga yang aman: alur pairing, kredensial khusus backend, dan jaminan tanpa pencatatan untuk konten pesan."
+        ]
+      },
+
+      "event": {
+        "name": "RuangGuru AI Engineering Bootcamp",
+        "track": "Final Project"
+      }
+    },
+    {
+      "id": "opporcheck",
+
+      "featured": true,
+      "year": 2026,
+      "category": "Aplikasi Pendukung Keputusan AI",
+      "role": "Pengembang Full-Stack",
+
+      "name": "OpporCheck",
+
+      "description": "Workspace pendukung keputusan berbasis AI yang membantu Anda mengevaluasi peluang kerja di luar negeri dengan membandingkan janji rekrutmen terhadap dokumen ketenagakerjaan, memeriksa sumber resmi, serta menunjukkan hal yang hilang atau belum jelas — sebelum menandatangani atau membayar apa pun.",
+
+      "thumbnail": "/images/opporcheck.png",
+
+      "screenshots": [
+        "/images/opporcheck.png"
+      ],
+
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Firebase AI Logic",
+        "Firestore",
+        "FastAPI",
+        "Python",
+        "PaddleOCR"
+      ],
+
+      "services": [
+        "Firebase",
+        "Vercel",
+        "Railway"
+      ],
+
+      "links": {
+        "github": "https://github.com/Ed0304/OpporCheck",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "OpporCheck adalah workspace pendukung keputusan berbasis AI yang dibangun untuk #BuildHybridAI 2026 Hackathon. Aplikasi ini membantu calon pekerja migran memahami peluang kerja di luar negeri sebelum menandatangani apa pun atau membayar biaya apa pun: apa yang dijanjikan dalam iklan lowongan dan pesan perekrut, apa yang sebenarnya tertulis dalam dokumen ketenagakerjaan, dan hal apa saja yang masih perlu diklarifikasi. OpporCheck sengaja dirancang bukan sebagai detektor penipuan, otoritas verifikasi pemberi kerja, atau layanan nasihat hukum — aplikasi ini menunjukkan apa yang diklaim, apa yang hilang, dan apa yang bertentangan, agar pengguna dapat mengajukan pertanyaan yang lebih tepat.",
+
+        "problem": "Pencari kerja luar negeri sering menerima janji melalui iklan dan pesan chat, lalu menandatangani kontrak yang sulit dibandingkan dengan janji-janji tersebut. Perbedaan syarat gaji, jam kerja, akomodasi, atau biaya mudah terlewatkan antar dokumen yang terpisah, dan dokumen pribadi dapat mengandung identitas sensitif yang tidak boleh dikirim ke layanan AI tanpa pemeriksaan.",
+
+        "solution": "Membangun workspace dengan dua alur analisis — Opportunity Review untuk satu lowongan dan perbandingan Promise-to-Paper lintas beberapa dokumen — ditambah riset bukti terhadap sumber resmi per koridor. Privacy Check yang wajib dan sepenuhnya lokal mendeteksi identitas pribadi sebelum apa pun mencapai analisis AI atau penyimpanan. AI berjalan on-device terlebih dahulu dengan fallback cloud melalui Firebase AI Logic, dan UI melaporkan secara jujur di mana pemrosesan berlangsung. Backend FastAPI yang stateless menangani ekstraksi PDF dan OCR (teks asli terlebih dahulu, fallback PaddleOCR per halaman) serta pengambilan sumber resmi tanpa menyimpan dokumen atau memanggil model AI.",
+
+        "features": [
+          "🔍 Perbandingan Promise-to-Paper lintas iklan lowongan, pesan perekrut, surat penawaran, kontrak, dan faktur biaya, lengkap dengan kutipan verbatim dan atribusi halaman.",
+          "🧾 Review peluang yang mengekstrak jabatan, pemberi kerja, gaji, destinasi, dan jenis pekerjaan, beserta kekhawatiran, informasi yang hilang, dan pertanyaan tindak lanjut.",
+          "🏛️ Riset bukti terhadap sumber resmi untuk sembilan koridor penempatan kerja, lengkap dengan status kesegaran dan temuan yang terverifikasi atribusinya.",
+          "🔐 Privacy Check lokal yang wajib untuk mendeteksi paspor, identitas, kontak, dan identitas finansial dalam 7 locale sebelum analisis atau penyimpanan.",
+          "📄 Intake dokumen untuk PDF teks dan hasil pindaian, gambar JPG/PNG, dan teks tempel, dengan hasil ekstraksi per halaman yang eksplisit.",
+          "💻 Inferensi hibrida melalui Firebase AI Logic — on-device terlebih dahulu, fallback cloud, dengan pelaporan jujur mengenai lokasi pemrosesan.",
+          "🔥 Investigasi per pengguna dan laporan perbandingan tersimpan di Firestore dengan akses terbatas per pemilik."
+        ],
+
+        "challenges": [
+          "Merancang perbandingan yang melaporkan syarat yang konsisten, perbedaan, dan janji yang belum terjawab secara netral — sebagai permintaan klarifikasi, bukan vonis penipuan.",
+          "Menangani dokumen hasil pindaian secara andal: teks asli terlebih dahulu, fallback OCR per halaman, dan pelaporan kegagalan yang eksplisit alih-alih kekosongan diam-diam.",
+          "Menjalankan deteksi PII sepenuhnya di perangkat dalam banyak locale agar konten yang belum disetujui tidak pernah mencapai analisis AI atau penyimpanan.",
+          "Menjaga backend dokumen yang stateless: memverifikasi token Firebase, tidak menyimpan apa pun, dan tidak pernah memanggil model AI."
+        ],
+
+        "lessons": [
+          "Belajar membingkai output AI sebagai dukungan keputusan berbasis bukti dan atribusi, bukan vonis definitif.",
+          "Mendapatkan pengalaman dengan inferensi hibrida on-device/cloud dan melaporkan secara jujur lokasi pemrosesan.",
+          "Meningkatkan pemahaman tentang desain yang mengutamakan privasi: pemeriksaan lokal dan gerbang persetujuan sebelum panggilan AI apa pun.",
+          "Mengasah keterampilan pipeline dokumen: ekstraksi PDF, fallback OCR, dan pengambilan sumber resmi."
+        ]
+      },
+
+      "event": {
+        "name": "#BuildHybridAI 2026 Hackathon"
+      }
+    },
+    {
+      "id": "cardvault",
+
+      "featured": true,
+      "year": 2026,
+      "category": "Manajemen Pengetahuan Pribadi",
+      "role": "Pengembang Full-Stack",
+
+      "name": "CardVault",
+
+      "description": "Katalog pengetahuan pribadi berbasis AI yang terinspirasi katalog kartu perpustakaan tradisional. Simpan teks atau URL satu kali, dan CardVault akan mengatalogkannya menjadi kartu pengetahuan dengan ringkasan, subjek, dan kata kunci — siap ditemukan kembali melalui pencarian kata kunci dan semantik.",
+
+      "thumbnail": "/images/cardvault.png",
+
+      "screenshots": [
+        "/images/cardvault.png"
+      ],
+
+      "technologies": [
+        "Nuxt 4",
+        "Vue 3",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "Prisma",
+        "PostgreSQL",
+        "pgvector",
+        "Python",
+        "FastAPI"
+      ],
+
+      "services": [],
+
+      "links": {
+        "github": "https://github.com/Ed0304/CardVault",
+        "demo": "",
+        "download": null
+      },
+
+      "details": {
+        "overview": "CardVault adalah sistem manajemen pengetahuan pribadi berbasis AI yang dibangun untuk Kiroween Hackathon (kategori Resurrection). Terinspirasi katalog kartu perpustakaan fisik tradisional, CardVault menghidupkan kembali katalog kartu melalui teknologi web modern: setiap item yang disimpan menjadi kartu pengetahuan dengan tiga lapisan independen — sumber asli, catatan pribadi Anda, dan entri katalog hasil AI. CardVault adalah sistem yang bersifat privat dan personal, bukan alat bookmark, jejaring sosial, atau arsip publik.",
+
+        "problem": "Informasi berguna yang disimpan dari web mudah hilang: bookmark menumpuk tanpa ringkasan, subjek, atau cara menemukan kembali berdasarkan makna. Koleksi tradisional sulit dicari, sementara platform bookmark sosial dibangun untuk berbagi, bukan pengetahuan pribadi yang privat.",
+
+        "solution": "Membangun sistem di mana setiap kartu menjaga sumber aslinya tetap immutable, membiarkan anotasi pribadi berada di bawah kendali pengguna, dan memungkinkan AI menghasilkan — tanpa pernah menimpa — ringkasan, subjek, kata kunci, dan embeddings. Teks dan URL publik diingest menjadi kartu, diorganisasikan dengan koleksi dan tag, lalu ditemukan kembali melalui pencarian kata kunci, pencarian semantik bahasa alami berbasis embeddings pgvector, dan penemuan kartu terkait. Frontend Nuxt 4 hanya berkomunikasi dengan API Express.js yang didukung Prisma dan PostgreSQL; layanan internal Python FastAPI menangani katalogisasi LLM dan embeddings tanpa menyentuh database secara langsung.",
+
+        "features": [
+          "🗂️ Katalogisasi AI yang secara otomatis menghasilkan ringkasan, subjek, dan kata kunci untuk setiap item yang disimpan.",
+          "🔗 Simpan dari teks atau URL publik, dengan konten yang diekstrak dan dipertahankan sebagai sumber asli yang immutable.",
+          "📝 Anotasi pribadi yang terpisah dari katalog AI, sehingga catatan tidak pernah tertimpa metadata hasil generasi.",
+          "🏷️ Koleksi dan tag untuk mengorganisasikan kartu ke dalam kelompok bernama.",
+          "🔍 Pencarian kata kunci di seluruh judul, konten, dan kata kunci.",
+          "🧠 Pencarian semantik dengan kueri bahasa alami yang didukung similaritas vektor atas embeddings pgvector.",
+          "🔗 Kartu pengetahuan terkait yang dimunculkan dari kemiripan konseptual dalam vault Anda."
+        ],
+
+        "challenges": [
+          "Merancang model kartu tiga lapis di mana metadata AI dapat diedit tanpa pernah menimpa sumber asli atau catatan pribadi.",
+          "Memisahkan tanggung jawab antar tiga layanan: frontend Nuxt, API Express, dan layanan AI internal FastAPI yang tidak pernah menyentuh database.",
+          "Menggabungkan data relasional dan embeddings vektor dalam satu instance PostgreSQL dengan pgvector.",
+          "Mengekstrak dan mempertahankan konten yang berguna dari URL publik sembarangan sambil menjaga ingestion tetap andal."
+        ],
+
+        "lessons": [
+          "Belajar merancang metadata AI sebagai lapisan yang dapat diedit dan menghormati konten pengguna, bukan menggantikannya.",
+          "Mendapatkan pengalaman memecah sistem menjadi API publik dan layanan AI internal dengan batas yang jelas.",
+          "Meningkatkan pemahaman tentang pencarian semantik dengan embeddings yang disimpan berdampingan dengan data relasional di PostgreSQL.",
+          "Menerapkan pengembangan berbasis spesifikasi dengan requirement, desain, dan task yang terdokumentasi untuk setiap fitur."
+        ]
+      },
+
+      "event": {
+        "name": "Kiroween Hackathon",
+        "track": "Resurrection"
+      }
+    },
+    {
       "id": "roborally",
 
       "featured": true,

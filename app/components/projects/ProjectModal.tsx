@@ -97,7 +97,7 @@ export default function ProjectModal({
                                     dark:text-purple-300
                                 "
                             >
-                                🏆 {project.event.name} • {project.event.track}
+                                🏆 {project.event.name}{"track" in project.event && project.event.track ? ` • ${project.event.track}` : ""}
                             </div>
                         )}
 
