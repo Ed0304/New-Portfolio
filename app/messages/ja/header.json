@@ -1,8 +1,15 @@
 {
     "home": "ホーム",
+    "about": "概要",
     "projects": "プロジェクト",
     "experience": "経験",
     "education": "学歴",
     "contact": "お問い合わせ",
-    "download": "履歴書ダウンロード"
+    "download": "履歴書ダウンロード",
+    "language": "言語",
+    "toggleTheme": "テーマを切り替え",
+    "darkMode": "ダークモード",
+    "lightMode": "ライトモード",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
 }

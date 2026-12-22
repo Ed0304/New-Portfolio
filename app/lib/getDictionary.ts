@@ -28,6 +28,11 @@ import jaContact from "../messages/ja/contact.json";
 import idContact from "../messages/id/contact.json";
 import zhContact from "../messages/zh/contact.json";
 
+import enFooter from "../messages/en/footer.json";
+import jaFooter from "../messages/ja/footer.json";
+import idFooter from "../messages/id/footer.json";
+import zhFooter from "../messages/zh/footer.json";
+
 
 export const dictionaries = {
     en: {
@@ -36,7 +41,8 @@ export const dictionaries = {
         education: enEducation,
         projects: enProject,
         experience: enExperience,
-        contact: enContact
+        contact: enContact,
+        footer: enFooter
     },
     ja: {
         header: jaHeader,
@@ -44,7 +50,8 @@ export const dictionaries = {
         education: jaEducation,
         projects: jaProject,
         experience: jaExperience,
-        contact: jaContact
+        contact: jaContact,
+        footer: jaFooter
     },
     id: {
         header: idHeader,
@@ -52,7 +59,8 @@ export const dictionaries = {
         education: idEducation,
         projects: idProject,
         experience: idExperience,
-        contact: idContact
+        contact: idContact,
+        footer: idFooter
     },
     zh: {
         header: zhHeader,
@@ -60,7 +68,8 @@ export const dictionaries = {
         education: zhEducation,
         projects: zhProject,
         experience: zhExperience,
-        contact: zhContact
+        contact: zhContact,
+        footer: zhFooter
     },
 };
 

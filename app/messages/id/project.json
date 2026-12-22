@@ -20,7 +20,11 @@
 
     "featured": "Unggulan",
     "caseStudy": "Studi Kasus",
-    "backToProjects": "Kembali ke Proyek"
+    "backToProjects": "Kembali ke Proyek",
+    "close": "Tutup proyek",
+    "noScreenshots": "Tidak ada tangkapan layar",
+    "previousImage": "Gambar sebelumnya",
+    "nextImage": "Gambar berikutnya"
   },
 
   "list": [

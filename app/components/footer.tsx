@@ -1,11 +1,12 @@
 import Link from "next/link";
-import {
-    FaGithub,
-    FaLinkedin,
-    FaEnvelope,
-} from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
+import { dictionaries } from "../lib/getDictionary";
 
-export default function Footer() {
+type FooterProps = {
+    dict: typeof dictionaries.en.footer;
+};
+
+export default function Footer({ dict }: FooterProps) {
     return (
         <footer
             className="
@@ -30,29 +31,27 @@ export default function Footer() {
                 {/* Name */}
 
                 <div className="text-center">
-                    <h3 className="text-xl font-semibold">
-                        From the world. To the world. For the world.
-                    </h3>
+                    <h3 className="text-xl font-semibold">{dict.tagline}</h3>
 
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        Let&apos;s build something that makes the world a better place.
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                        {dict.subtagline}
                     </p>
                 </div>
 
                 {/* Socials */}
 
                 <div className="flex items-center gap-8 text-3xl">
-
                     <Link
                         href="https://github.com/Ed0304"
                         target="_blank"
                         rel="noopener noreferrer"
                         title="GitHub"
+                        aria-label="GitHub"
                         className="
                             transition-all
                             duration-200
                             hover:-translate-y-1
-                            hover:text-zinc-500
+                            hover:text-slate-500
                         "
                     >
                         <FaGithub />
@@ -63,6 +62,7 @@ export default function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title="LinkedIn"
+                        aria-label="LinkedIn"
                         className="
                             transition-all
                             duration-200
@@ -76,24 +76,23 @@ export default function Footer() {
                     <Link
                         href="mailto:edtaidy@gmail.com"
                         title="Email"
+                        aria-label="Email"
                         className="
                             transition-all
                             duration-200
                             hover:-translate-y-1
-                            hover:text-red-500
+                            hover:text-sky-600 dark:hover:text-sky-400
                         "
                     >
                         <FaEnvelope />
                     </Link>
-
                 </div>
 
                 {/* Copyright */}
 
-                <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
-                    © 2026 Edbert Taidy. All rights reserved.
+                <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+                    © 2026 Edbert Taidy. {dict.rights}
                 </p>
-
             </div>
         </footer>
     );

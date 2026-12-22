@@ -7,7 +7,11 @@
     "period": "Period",
     "location": "Location",
     "description": "Description",
-    "lessonsLearned": "Lessons Learned"
+    "lessonsLearned": "Lessons Learned",
+    "highlights": "Highlights",
+    "noScreenshots": "No screenshots available",
+    "previousImage": "Previous image",
+    "nextImage": "Next image"
   },
 
   "certLabels": {

@@ -1,8 +1,15 @@
 {
     "home": "主页",
+    "about": "关于",
     "projects": "项目",
     "experience": "经历",
     "education": "教育",
     "contact": "联系",
-    "download": "下载简历"
+    "download": "下载简历",
+    "language": "语言",
+    "toggleTheme": "切换主题",
+    "darkMode": "深色模式",
+    "lightMode": "浅色模式",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
 }

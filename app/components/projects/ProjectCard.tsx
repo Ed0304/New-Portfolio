@@ -20,6 +20,7 @@ type ProjectProps = {
     dict: typeof dictionaries.en.projects;
     onClick: () => void;
     className?: string;
+    layout?: "vertical" | "horizontal";
 };
 
 export default function ProjectCard({
@@ -27,10 +28,12 @@ export default function ProjectCard({
     dict,
     onClick,
     className = "",
+    layout = "vertical",
 }: ProjectProps) {
     const params = useParams();
     const locale = params.locale as string;
     const isFeatured = FEATURED_PROJECT_IDS.includes(project.id);
+    const isHorizontal = layout === "horizontal";
 
     return (
         <article
@@ -53,10 +56,15 @@ export default function ProjectCard({
                 dark:border-slate-800
                 dark:bg-slate-900/60
                 dark:hover:border-sky-800
+                ${isHorizontal ? "md:flex-row" : ""}
                 ${className}
             `}
         >
-            <div className="relative h-52 w-full overflow-hidden">
+            <div
+                className={`relative h-52 w-full overflow-hidden ${
+                    isHorizontal ? "md:h-auto md:min-h-80 md:w-[55%] md:shrink-0" : ""
+                }`}
+            >
                 <Image
                     src={project.thumbnail}
                     alt={project.name}
@@ -97,14 +105,14 @@ export default function ProjectCard({
 
                 <div className="mt-auto flex gap-2 pt-6">
                     <button
-                        className="flex-1 cursor-pointer rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300"
+                        className="flex-1 cursor-pointer rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300"
                         onClick={onClick}
                     >
                         {dict.labels.view_details}
                     </button>
                     <Link
                         href={`/${locale}/projects/${project.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-sky-500"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-sky-500"
                     >
                         {dict.labels.caseStudy}
                         <ArrowUpRight size={16} />

@@ -7,7 +7,11 @@
     "period": "期间",
     "location": "地点",
     "description": "简介",
-    "lessonsLearned": "学习成果"
+    "lessonsLearned": "学习成果",
+    "highlights": "亮点",
+    "noScreenshots": "暂无截图",
+    "previousImage": "上一张",
+    "nextImage": "下一张"
   },
 
   "certLabels": {

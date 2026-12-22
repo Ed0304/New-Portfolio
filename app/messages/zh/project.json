@@ -20,7 +20,11 @@
 
     "featured": "精选推荐",
     "caseStudy": "查看案例",
-    "backToProjects": "返回项目列表"
+    "backToProjects": "返回项目列表",
+    "close": "关闭项目",
+    "noScreenshots": "暂无截图",
+    "previousImage": "上一张",
+    "nextImage": "下一张"
   },
 
   "list": [

@@ -7,7 +7,11 @@
     "period": "期間",
     "location": "場所",
     "description": "説明",
-    "lessonsLearned": "学んだこと"
+    "lessonsLearned": "学んだこと",
+    "highlights": "ハイライト",
+    "noScreenshots": "スクリーンショットがありません",
+    "previousImage": "前の画像",
+    "nextImage": "次の画像"
   },
 
   "certLabels": {

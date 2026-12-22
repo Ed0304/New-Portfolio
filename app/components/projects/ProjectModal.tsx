@@ -39,8 +39,12 @@ export default function ProjectModal({
 
         window.addEventListener("keydown", handleEscape);
 
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
         return () => {
             window.removeEventListener("keydown", handleEscape);
+            document.body.style.overflow = previousOverflow;
         };
     }, [project, onClose]);
 
@@ -48,6 +52,7 @@ export default function ProjectModal({
 
     return (
         <div
+            onClick={onClose}
             className="
                 fixed
                 inset-0
@@ -56,11 +61,13 @@ export default function ProjectModal({
                 items-center
                 justify-center
                 bg-black/60
-                p-6
+                p-4
+                sm:p-6
             "
         >
             {/* Modal */}
             <div
+                onClick={(event) => event.stopPropagation()}
                 className="
                     w-full
                     max-w-5xl
@@ -68,9 +75,10 @@ export default function ProjectModal({
                     overflow-y-auto
                     rounded-3xl
                     bg-white
-                    p-8
+                    p-6
                     shadow-2xl
                     dark:bg-slate-900
+                    sm:p-8
                 "
             >
 
@@ -112,7 +120,7 @@ export default function ProjectModal({
 
                     <button
                         onClick={onClose}
-                        aria-label="Close project"
+                        aria-label={dict.labels.close}
                         className="
                             cursor-pointer
                             rounded-full
@@ -135,6 +143,9 @@ export default function ProjectModal({
                 <div className="mt-8">
                     <ScreenshotCarousel
                         screenshots={project.screenshots}
+                        emptyLabel={dict.labels.noScreenshots}
+                        previousLabel={dict.labels.previousImage}
+                        nextLabel={dict.labels.nextImage}
                     />
                 </div>
 

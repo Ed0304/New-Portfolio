@@ -20,7 +20,11 @@
 
     "featured": "Featured",
     "caseStudy": "Case Study",
-    "backToProjects": "Back to Projects"
+    "backToProjects": "Back to Projects",
+    "close": "Close project",
+    "noScreenshots": "No screenshots available",
+    "previousImage": "Previous image",
+    "nextImage": "Next image"
   },
 
   "list": [

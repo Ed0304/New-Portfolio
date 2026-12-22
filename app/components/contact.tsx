@@ -74,7 +74,8 @@ export default function ContactForm({dict}:ContactProps) {
                 bg-white
                 dark:bg-slate-900/60
                 shadow-sm
-                p-8
+                p-6
+                sm:p-8
             "
             >
                 <h2 className="text-4xl font-bold">

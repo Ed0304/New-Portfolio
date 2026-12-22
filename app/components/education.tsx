@@ -74,8 +74,9 @@ export default function Education({ dict }: EducationProps) {
                         border
                         border-slate-200
                         bg-white
-                        p-8
+                        p-6
                         shadow-sm
+                        sm:p-8
                         transition-colors
                         duration-300
                         hover:border-sky-300
@@ -88,7 +89,7 @@ export default function Education({ dict }: EducationProps) {
 
                     {/* Header */}
 
-                    <div className="flex justify-between items-start">
+                    <div className="flex items-start justify-between gap-4">
 
                         {/* Left */}
 
@@ -117,6 +118,7 @@ export default function Education({ dict }: EducationProps) {
                             </p>
 
                             <motion.div
+                                className="shrink-0"
                                 whileHover={{
                                     scale: 1.08,
                                     rotate: 2,

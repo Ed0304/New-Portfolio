@@ -163,7 +163,7 @@ export default function Hero({ dict }: HeroProps) {
                         </a>
 
                         <a
-                            href="#contact"
+                            href="#about"
                             className="
                                 rounded-full
                                 border
@@ -180,7 +180,7 @@ export default function Hero({ dict }: HeroProps) {
                                 dark:hover:text-sky-300
                             "
                         >
-                            {dict.getInTouch}
+                            {dict.learnMore}
                         </a>
 
                         <div className="flex items-center gap-3">

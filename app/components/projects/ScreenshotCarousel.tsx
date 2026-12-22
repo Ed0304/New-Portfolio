@@ -2,21 +2,26 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-    ChevronLeft,
-    ChevronRight,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
 type ScreenshotCarouselProps = {
     screenshots: string[];
+    emptyLabel: string;
+    previousLabel: string;
+    nextLabel: string;
 };
 
-
+const arrowClass =
+    "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-3 text-white transition hover:bg-black/70";
 
 export default function ScreenshotCarousel({
     screenshots,
+    emptyLabel,
+    previousLabel,
+    nextLabel,
 }: ScreenshotCarouselProps) {
-
     const [currentIndex, setCurrentIndex] = useState(0);
+
     const previousImage = () => {
         setCurrentIndex((prev) =>
             prev === 0 ? screenshots.length - 1 : prev - 1
@@ -30,75 +35,40 @@ export default function ScreenshotCarousel({
 
     if (screenshots.length === 0) {
         return (
-            <div
-                className="
-                    relative
-                    h-96
-                    w-full
-                    overflow-hidden
-                    rounded-2xl
-                "
-            >
-                No screenshots available
+            <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-100 text-sm text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                {emptyLabel}
             </div>
         );
     }
 
+    const showArrows = screenshots.length > 1;
+
     return (
-            <div
-                className="
-                    relative
-                    h-96
-                    w-full
-                    overflow-hidden
-                    rounded-2xl
-                "
-            >
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
             <Image
                 fill
                 src={screenshots[currentIndex]}
-                alt={`Screenshot ${currentIndex + 1}`}
+                alt={`${currentIndex + 1} / ${screenshots.length}`}
                 className="object-contain"
             />
-            {/*left button*/}
-            <button
-                className="
-                    absolute
-                    left-4
-                    top-1/2
-                    -translate-y-1/2
-                    rounded-full
-                    bg-black/50
-                    p-3
-                    text-white
-                    transition
-                    hover:bg-black/70
-                    cursor-pointer
-                "
-                onClick={previousImage}
-            >
-                <ChevronLeft size={22} />
-            </button>
-
-            {/*right button*/}
-            <button
-                onClick={nextImage}
-                className="
-                    absolute
-                    right-4
-                    top-1/2
-                    -translate-y-1/2
-                    rounded-full
-                    bg-black/50
-                    p-3
-                    text-white
-                    transition
-                    hover:bg-black/70
-                    cursor-pointer
-                "
-            >
-                <ChevronRight size={22} />
-            </button>
+            {showArrows && (
+                <>
+                    <button
+                        className={`${arrowClass} left-3 sm:left-4`}
+                        onClick={previousImage}
+                        aria-label={previousLabel}
+                    >
+                        <ChevronLeft size={22} />
+                    </button>
+                    <button
+                        onClick={nextImage}
+                        aria-label={nextLabel}
+                        className={`${arrowClass} right-3 sm:right-4`}
+                    >
+                        <ChevronRight size={22} />
+                    </button>
+                </>
+            )}
         </div>
     );
 }

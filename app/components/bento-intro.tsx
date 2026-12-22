@@ -136,13 +136,20 @@ export default function BentoIntro({
                         <Award size={16} className="text-sky-600 dark:text-sky-400" />
                         {hero.achievementsTitle}
                     </h3>
-                    <ul className="mt-5 space-y-2.5">
+                    <ul className="mt-5 space-y-3">
                         {achievements.map((item) => (
-                            <li
-                                key={item.id}
-                                className="text-sm font-medium text-slate-700 dark:text-slate-200"
-                            >
-                                {item.name}
+                            <li key={item.id}>
+                                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                                    {item.name}
+                                </p>
+                                {"issuer" in item && item.issuer && (
+                                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                        {item.issuer}
+                                        {"dateEarned" in item &&
+                                            item.dateEarned &&
+                                            ` • ${item.dateEarned}`}
+                                    </p>
+                                )}
                             </li>
                         ))}
                     </ul>

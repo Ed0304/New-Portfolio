@@ -1,8 +1,15 @@
 {
     "home": "Home",
+    "about": "Tentang",
     "projects": "Project",
     "experience": "Pengalaman",
     "education": "Pendidikan",
     "contact": "Kontak",
-    "download": "Unduh Resume"
+    "download": "Unduh Resume",
+    "language": "Bahasa",
+    "toggleTheme": "Ganti tema",
+    "darkMode": "Mode Gelap",
+    "lightMode": "Mode Terang",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
 }

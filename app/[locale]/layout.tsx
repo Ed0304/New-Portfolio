@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { Providers } from "../providers";
+import { getDictionary, dictionaries } from "../lib/getDictionary";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,10 +14,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Edbert Taidy | Aspiring Software Engineer",
-  description: "International-facing Software Engineer",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const dict = getDictionary(locale as keyof typeof dictionaries);
+  const name = dict.hero.name.replace("\n", " ");
+  return {
+    title: `${name} | ${dict.hero.title}`,
+    description: dict.hero.description,
+  };
+}
 
 export function generateStaticParams() {
     return [

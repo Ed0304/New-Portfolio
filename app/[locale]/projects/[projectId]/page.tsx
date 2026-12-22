@@ -96,7 +96,12 @@ export default async function ProjectCaseStudy({
                 </header>
 
                 <div className="mt-8">
-                    <ScreenshotCarousel screenshots={project.screenshots} />
+                    <ScreenshotCarousel
+                        screenshots={project.screenshots}
+                        emptyLabel={labels.noScreenshots}
+                        previousLabel={labels.previousImage}
+                        nextLabel={labels.nextImage}
+                    />
                 </div>
 
                 <hr className="my-8 border-slate-200 dark:border-slate-800" />
@@ -253,7 +258,7 @@ export default async function ProjectCaseStudy({
                 </section>
             </main>
 
-            <Footer />
+            <Footer dict={dict.footer} />
         </div>
     );
 }

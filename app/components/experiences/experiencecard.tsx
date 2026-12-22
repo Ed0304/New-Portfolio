@@ -53,10 +53,13 @@ export default function ExperienceCard({
                 <>
 
                     <ScreenshotCarousel
-                        screenshots={experience.gallery!}
+                        screenshots={experience.gallery ?? []}
+                        emptyLabel={dict.labels.noScreenshots}
+                        previousLabel={dict.labels.previousImage}
+                        nextLabel={dict.labels.nextImage}
                     />
 
-                    <div className="p-8">
+                    <div className="p-6 sm:p-8">
 
                         <h3 className="text-2xl font-bold">
                             {experience.name}
@@ -128,7 +131,7 @@ export default function ExperienceCard({
                         <div className="mt-8">
 
                             <h4 className="mb-4 font-semibold text-lg">
-                                Highlights
+                                {dict.labels.highlights}
                             </h4>
 
                             <ul className="space-y-3">
@@ -168,7 +171,7 @@ export default function ExperienceCard({
 
             {isCertification.includes(experience.type) && (
 
-                <div className="p-8">
+                <div className="p-6 sm:p-8">
 
                     <div className="flex flex-col sm:flex-row gap-6">
 

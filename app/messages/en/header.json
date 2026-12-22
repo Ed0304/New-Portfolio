@@ -1,8 +1,15 @@
 {
     "home": "Home",
+    "about": "About",
     "projects": "Projects",
     "experience": "Experience",
     "education": "Education",
     "contact": "Contact",
-    "download": "Download Resume"
+    "download": "Download Resume",
+    "language": "Language",
+    "toggleTheme": "Toggle theme",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
 }

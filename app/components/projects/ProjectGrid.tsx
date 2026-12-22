@@ -42,6 +42,7 @@ export default function ProjectGrid({
                     project={project}
                     dict={dict}
                     onClick={() => onProjectClick(project)}
+                    layout={index === 0 ? "horizontal" : "vertical"}
                     className={
                         index === 0 ? "md:col-span-2 lg:col-span-2" : ""
                     }

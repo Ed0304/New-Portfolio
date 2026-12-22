@@ -7,7 +7,11 @@
     "period": "Periode",
     "location": "Lokasi",
     "description": "Deskripsi",
-    "lessonsLearned": "Pelajaran dipetik"
+    "lessonsLearned": "Pelajaran dipetik",
+    "highlights": "Sorotan",
+    "noScreenshots": "Tidak ada tangkapan layar",
+    "previousImage": "Gambar sebelumnya",
+    "nextImage": "Gambar berikutnya"
   },
 
   "certLabels": {

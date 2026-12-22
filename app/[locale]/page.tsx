@@ -46,7 +46,7 @@ export default async function Home({
                 <Contact dict={dict.contact} />
             </main>
 
-            <Footer />
+            <Footer dict={dict.footer} />
         </div>
     );
 }
