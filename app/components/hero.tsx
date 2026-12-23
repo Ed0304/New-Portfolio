@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 import { dictionaries } from "../lib/getDictionary";
 
@@ -10,274 +11,161 @@ type HeroProps = {
     dict: typeof dictionaries.en.hero;
 };
 
-const MotionImage = motion(Image);
-
-const socialLinkClass =
-    "flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:-translate-y-0.5 hover:border-sky-400 hover:text-sky-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-sky-500 dark:hover:text-sky-400";
+const elsewhere = [
+    { href: "https://github.com/Ed0304", label: "GitHub", Icon: FaGithub },
+    {
+        href: "https://www.linkedin.com/in/edtaidy/",
+        label: "LinkedIn",
+        Icon: FaLinkedin,
+    },
+    { href: "mailto:edtaidy@gmail.com", label: "Email", Icon: FaEnvelope },
+];
 
 export default function Hero({ dict }: HeroProps) {
     return (
-        <section
-            id="home"
-            className="
-                flex
-                scroll-mt-24
-                items-center
-                py-10
-                sm:py-14
-                lg:min-h-[90vh]
-                lg:py-0
-            "
-        >
-            <div
-                className="
-                    mx-auto
-                    flex
-                    w-full
-                    max-w-7xl
-                    flex-col
-                    items-center
-                    gap-8
-                    px-6
-                    text-center
+        <section id="home" className="scroll-mt-24">
+            <div className="mx-auto max-w-6xl px-6 pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-20">
+                {/* Folio line */}
+                <motion.div
+                    className="flex items-center justify-between gap-4 border-b border-line pb-4 font-mono text-xs text-muted"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <span>{dict.greeting}</span>
+                    <span className="hidden sm:block">{dict.folio}</span>
+                </motion.div>
 
-                    lg:flex-row
-                    lg:justify-between
-                    lg:gap-20
-                    lg:px-8
-                    lg:text-left
-                "
-            >
-                {/* ================= Left Side ================= */}
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+                    {/* Typographic block */}
+                    <div className="lg:col-span-8">
+                        <motion.h1
+                            className="mt-8 font-display text-[17vw] font-semibold leading-[0.95] tracking-tight text-balance sm:text-7xl lg:mt-12 lg:text-8xl"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                        >
+                            {dict.name.replace("\n", " ")}
+                            <span className="text-accent">.</span>
+                        </motion.h1>
 
-                <div className="max-w-2xl">
-                    <motion.p
-                        className="
-                            text-sm
-                            font-semibold
-                            text-sky-600
-                            md:text-base
-                            dark:text-sky-400
-                        "
-                        initial={{ opacity: 0, y: 25 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        {dict.greeting}
-                    </motion.p>
+                        <motion.p
+                            className="mt-6 max-w-xl font-display text-2xl font-medium leading-snug sm:text-3xl"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                        >
+                            {dict.title}
+                        </motion.p>
 
-                    <motion.h1
-                        className="
-                            mt-2
-                            whitespace-pre-line
-                            text-4xl
-                            font-extrabold
-                            tracking-tight
+                        <motion.p
+                            className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                        >
+                            {dict.description}
+                        </motion.p>
 
-                            sm:text-5xl
-                            md:text-6xl
-                            lg:text-7xl
-                        "
-                        initial={{ opacity: 0, y: 25 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.15 }}
-                    >
-                        {dict.name}
-                    </motion.h1>
-
-                    <motion.h2
-                        className="
-                            mt-3
-                            text-xl
-                            font-semibold
-                            leading-snug
-
-                            sm:text-2xl
-                            md:mt-5
-                            md:text-3xl
-                            lg:text-4xl
-                        "
-                        initial={{ opacity: 0, y: 25 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                    >
-                        {dict.title}
-                    </motion.h2>
-
-                    <motion.p
-                        className="
-                            mt-3
-                            text-[15px]
-                            leading-7
-                            text-slate-600
-                            md:text-base
-                            dark:text-slate-300
-                        "
-                        initial={{ opacity: 0, y: 25 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.45 }}
-                    >
-                        {dict.description}
-                    </motion.p>
-
-                    <motion.div
-                        className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
-                        initial={{ opacity: 0, y: 25 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.55 }}
-                    >
-                        {dict.interests.map((interest) => (
-                            <span
-                                key={interest}
-                                className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[13px] font-medium text-sky-800 sm:px-3.5 sm:py-1.5 sm:text-sm dark:border-sky-900/60 dark:bg-sky-950/60 dark:text-sky-200"
+                        <motion.div
+                            className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.4 }}
+                        >
+                            <a
+                                href="#projects"
+                                className="inline-flex min-h-[48px] items-center gap-2 bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-accent-ink"
                             >
-                                {interest}
+                                {dict.viewWork}
+                                <ArrowDown size={16} />
+                            </a>
+                            <a
+                                href="#contact"
+                                className="inline-flex min-h-[48px] items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent-ink"
+                            >
+                                {dict.getInTouch}
+                                <ArrowUpRight size={16} />
+                            </a>
+                        </motion.div>
+
+                        <motion.div
+                            className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-line pt-5"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.6, delay: 0.5 }}
+                        >
+                            <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                                {dict.interestsTitle}
                             </span>
-                        ))}
-                    </motion.div>
+                            <span className="text-sm font-medium">
+                                {dict.interests.join(" · ")}
+                            </span>
+                        </motion.div>
+                    </div>
 
+                    {/* Supporting portrait */}
                     <motion.div
-                        className="
-                            mt-6
-                            flex
-                            flex-wrap
-                            items-center
-                            justify-center
-                            gap-3
-                            lg:justify-start
-                        "
+                        className="lg:col-span-3 lg:col-start-10"
                         initial={{ opacity: 0, y: 25 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.6 }}
+                        transition={{ duration: 0.7, delay: 0.45 }}
                     >
-                        <a
-                            href="#projects"
-                            className="
-                                inline-flex
-                                min-h-[44px]
-                                items-center
-                                justify-center
-                                rounded-full
-                                bg-sky-600
-                                px-6
-                                py-3
-                                text-sm
-                                font-semibold
-                                text-white
-                                shadow-sm
-                                transition
-                                hover:bg-sky-500
-                            "
-                        >
-                            {dict.viewWork}
-                        </a>
+                        <figure className="max-w-[240px] lg:mt-24 lg:max-w-none">
+                            <div className="print-frame relative aspect-[3/4] overflow-hidden">
+                                <Image
+                                    src="/images/profile.jpg"
+                                    alt="Edbert"
+                                    fill
+                                    sizes="(max-width: 1024px) 240px, 280px"
+                                    className="object-cover object-top"
+                                />
+                            </div>
+                            <figcaption className="mt-3 flex items-baseline justify-between gap-2 font-mono text-[11px] text-muted">
+                                <span>Fig. 01</span>
+                                <span className="truncate">
+                                    {dict.name.replace("\n", " ")}
+                                </span>
+                            </figcaption>
+                        </figure>
 
-                        <a
-                            href="#about"
-                            className="
-                                inline-flex
-                                min-h-[44px]
-                                items-center
-                                justify-center
-                                rounded-full
-                                border
-                                border-slate-300
-                                px-6
-                                py-3
-                                text-sm
-                                font-semibold
-                                transition
-                                hover:border-sky-400
-                                hover:text-sky-700
-                                dark:border-slate-700
-                                dark:hover:border-sky-500
-                                dark:hover:text-sky-300
-                            "
-                        >
-                            {dict.learnMore}
-                        </a>
-
-                        <div className="flex items-center gap-3">
-                            <Link
-                                href="https://github.com/Ed0304"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub"
-                                title="GitHub"
-                                className={socialLinkClass}
-                            >
-                                <FaGithub size={18} />
-                            </Link>
-                            <Link
-                                href="https://www.linkedin.com/in/edtaidy/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="LinkedIn"
-                                title="LinkedIn"
-                                className={socialLinkClass}
-                            >
-                                <FaLinkedin size={18} />
-                            </Link>
-                            <Link
-                                href="mailto:edtaidy@gmail.com"
-                                aria-label="Email"
-                                title="Email"
-                                className={socialLinkClass}
-                            >
-                                <FaEnvelope size={18} />
-                            </Link>
+                        <div className="mt-8">
+                            <p className="font-mono text-xs uppercase tracking-widest text-muted">
+                                {dict.elsewhere}
+                            </p>
+                            <ul className="mt-3 space-y-1">
+                                {elsewhere.map(({ href, label, Icon }) => (
+                                    <li key={label}>
+                                        <Link
+                                            href={href}
+                                            target={
+                                                href.startsWith("mailto:")
+                                                    ? undefined
+                                                    : "_blank"
+                                            }
+                                            rel={
+                                                href.startsWith("mailto:")
+                                                    ? undefined
+                                                    : "noopener noreferrer"
+                                            }
+                                            className="group inline-flex min-h-[44px] items-center gap-2.5 text-sm font-medium transition-colors hover:text-accent-ink"
+                                        >
+                                            <Icon
+                                                size={15}
+                                                className="text-muted transition-colors group-hover:text-accent-ink"
+                                            />
+                                            {label}
+                                            <ArrowUpRight
+                                                size={14}
+                                                className="opacity-0 transition-opacity group-hover:opacity-100"
+                                            />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </motion.div>
                 </div>
-
-                {/* ================= Right Side ================= */}
-
-                <motion.div
-                    className="
-                    relative
-
-                    h-[220px]
-                    w-[176px]
-
-                    overflow-hidden
-                    rounded-[1.5rem]
-                    shadow-xl
-                    ring-1
-                    ring-slate-200
-
-                    sm:h-[300px]
-                    sm:w-[240px]
-
-                    lg:h-[520px]
-                    lg:w-[400px]
-                    lg:rounded-[2rem]
-
-                    dark:ring-slate-800
-                "
-                    initial={{ opacity: 0, x: 60, scale: 0.95 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 0.6 }}
-                >
-                    <MotionImage
-                        src="/images/profile.jpg"
-                        alt="Edbert"
-                        fill
-                        sizes="(max-width: 1024px) 240px, 400px"
-                        className="object-cover object-top"
-                    />
-
-                    {/* Swipe Reveal */}
-                    <motion.div
-                        className="absolute inset-0 bg-slate-50 dark:bg-slate-950"
-                        initial={{ x: 0 }}
-                        animate={{ x: "100%" }}
-                        transition={{
-                            duration: 1,
-                            delay: 1,
-                            ease: "easeInOut",
-                        }}
-                    />
-                </motion.div>
             </div>
         </section>
     );

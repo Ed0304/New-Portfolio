@@ -1,11 +1,11 @@
 import Header from "../components/header";
 import Footer from "../components/footer";
 import Hero from "../components/hero";
-import BentoIntro from "../components/bento-intro";
-import Education from "../components/education";
-import Projects from "../components/project";
-import Experience from "../components/experience";
-import Contact from "../components/contact";
+import Work from "../components/work";
+import AboutStory from "../components/about-story";
+import Timeline from "../components/timeline";
+import Specialties from "../components/specialties";
+import ContactForm from "../components/contact";
 import { getDictionary, dictionaries } from "../lib/getDictionary";
 
 export default async function Home({
@@ -17,36 +17,35 @@ export default async function Home({
     const dict = getDictionary(locale as keyof typeof dictionaries);
 
     return (
-        <div
-            className="
-                min-h-screen
-                flex
-                flex-col
-                bg-slate-50
-                text-slate-900
-                transition-colors
-                duration-300
-                dark:bg-slate-950
-                dark:text-slate-100
-            "
-        >
+        <div className="flex min-h-screen flex-col bg-paper text-ink transition-colors duration-300">
             <Header dict={dict.header} />
 
             <main className="flex-1">
                 <Hero dict={dict.hero} />
-                <BentoIntro
+                <Work dict={dict.projects} />
+                <AboutStory
                     hero={dict.hero}
                     education={dict.education}
-                    experience={dict.experience}
-                    projects={dict.projects}
                 />
-                <Projects dict={dict.projects} />
-                <Education dict={dict.education} />
-                <Experience dict={dict.experience} />
-                <Contact dict={dict.contact} />
+                <Timeline
+                    education={dict.education}
+                    experience={dict.experience}
+                />
+                <Specialties
+                    dict={dict.specialties}
+                    projects={dict.projects.list}
+                />
+                <ContactForm
+                    dict={dict.contact}
+                    resumeLabel={dict.header.download}
+                />
             </main>
 
-            <Footer dict={dict.footer} />
+            <Footer
+                dict={dict.footer}
+                nav={dict.header}
+                locale={locale}
+            />
         </div>
     );
 }

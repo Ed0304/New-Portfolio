@@ -12,7 +12,7 @@ type ScreenshotCarouselProps = {
 };
 
 const arrowClass =
-    "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-3 text-white transition hover:bg-black/70";
+    "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-line bg-paper text-ink transition hover:bg-ink hover:text-paper";
 
 export default function ScreenshotCarousel({
     screenshots,
@@ -35,7 +35,7 @@ export default function ScreenshotCarousel({
 
     if (screenshots.length === 0) {
         return (
-            <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-100 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <div className="flex aspect-video w-full items-center justify-center border border-line bg-paper-deep text-sm text-muted">
                 {emptyLabel}
             </div>
         );
@@ -44,31 +44,38 @@ export default function ScreenshotCarousel({
     const showArrows = screenshots.length > 1;
 
     return (
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
-            <Image
-                fill
-                src={screenshots[currentIndex]}
-                alt={`${currentIndex + 1} / ${screenshots.length}`}
-                className="object-contain"
-            />
+        <figure>
+            <div className="relative aspect-video w-full overflow-hidden border border-line bg-paper-deep">
+                <Image
+                    fill
+                    src={screenshots[currentIndex]}
+                    alt={`${currentIndex + 1} / ${screenshots.length}`}
+                    className="object-contain"
+                />
+                {showArrows && (
+                    <>
+                        <button
+                            className={`${arrowClass} left-3 sm:left-4`}
+                            onClick={previousImage}
+                            aria-label={previousLabel}
+                        >
+                            <ChevronLeft size={20} />
+                        </button>
+                        <button
+                            onClick={nextImage}
+                            aria-label={nextLabel}
+                            className={`${arrowClass} right-3 sm:right-4`}
+                        >
+                            <ChevronRight size={20} />
+                        </button>
+                    </>
+                )}
+            </div>
             {showArrows && (
-                <>
-                    <button
-                        className={`${arrowClass} left-3 sm:left-4`}
-                        onClick={previousImage}
-                        aria-label={previousLabel}
-                    >
-                        <ChevronLeft size={22} />
-                    </button>
-                    <button
-                        onClick={nextImage}
-                        aria-label={nextLabel}
-                        className={`${arrowClass} right-3 sm:right-4`}
-                    >
-                        <ChevronRight size={22} />
-                    </button>
-                </>
+                <figcaption className="mt-2 text-right font-mono text-[11px] text-muted">
+                    {currentIndex + 1} / {screenshots.length}
+                </figcaption>
             )}
-        </div>
+        </figure>
     );
 }

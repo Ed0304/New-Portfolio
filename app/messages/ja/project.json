@@ -20,6 +20,13 @@
 
     "featured": "注目",
     "featuredProjects": "注目のプロジェクト",
+    "selectedWork": "代表作",
+    "projectIndex": "プロジェクト索引",
+    "readCaseStudy": "ケーススタディを読む",
+    "problem": "課題",
+    "outcome": "成果",
+    "roleLabel": "役割",
+    "links": "リンク",
     "allProjects": "すべてのプロジェクト",
     "showAll": "すべてのプロジェクトを表示",
     "showLess": "表示を減らす",

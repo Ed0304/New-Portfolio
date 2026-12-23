@@ -20,6 +20,13 @@
 
     "featured": "Featured",
     "featuredProjects": "Featured Projects",
+    "selectedWork": "Selected Work",
+    "projectIndex": "Project Index",
+    "readCaseStudy": "Read case study",
+    "problem": "Problem",
+    "outcome": "Outcome",
+    "roleLabel": "Role",
+    "links": "Links",
     "allProjects": "All Projects",
     "showAll": "Show all projects",
     "showLess": "Show fewer",

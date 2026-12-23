@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { useParams, usePathname } from "next/navigation";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { LanguageNames } from "../lib/locales";
@@ -37,11 +37,10 @@ export default function Header({ dict }: HeaderProps) {
     };
 
     const navLinks = [
-        { href: `/${locale}#home`, label: dict.home },
-        { href: `/${locale}#about`, label: dict.about },
         { href: `/${locale}#projects`, label: dict.projects },
-        { href: `/${locale}#education`, label: dict.education },
-        { href: `/${locale}#experience`, label: dict.experience },
+        { href: `/${locale}#about`, label: dict.about },
+        { href: `/${locale}#journey`, label: dict.journey },
+        { href: `/${locale}#specialties`, label: dict.stack },
         { href: `/${locale}#contact`, label: dict.contact },
     ];
 
@@ -57,53 +56,19 @@ export default function Header({ dict }: HeaderProps) {
         );
 
     return (
-        <header
-            className="
-                sticky
-                top-0
-                z-50
-                border-b
-                border-slate-200
-                bg-slate-50/80
-                backdrop-blur-md
-                dark:border-slate-800
-                dark:bg-slate-950/80
-            "
-        >
-            <div
-                className="
-                    mx-auto
-                    flex
-                    h-16
-                    lg:h-20
-                    max-w-7xl
-                    items-center
-                    justify-between
-                    px-4
-                    sm:px-6
-                    lg:px-8
-                "
-            >
-                {/* Logo */}
-
+        <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+            <div className="h-1 bg-accent" aria-hidden="true" />
+            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 lg:h-[72px]">
+                {/* Wordmark */}
                 <Link
                     href={`/${locale}`}
-                    className="
-                        flex
-                        items-center
-                        gap-2.5
-                        text-xl
-                        font-bold
-                        tracking-tight
-                    "
+                    className="font-display text-xl font-semibold tracking-tight"
                 >
-                    <span className="text-sky-600 dark:text-sky-400">◈</span>
-                    <span className="xl:hidden">ET</span>
-                    <span className="hidden font-semibold text-slate-600 xl:inline dark:text-slate-300">
-                        Edbert Taidy
-                    </span>
+                    Edbert&nbsp;Taidy
+                    <span className="text-accent">.</span>
                 </Link>
 
+                {/* Mobile toggle */}
                 <div className="lg:hidden">
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -111,291 +76,150 @@ export default function Header({ dict }: HeaderProps) {
                             mobileMenuOpen ? dict.closeMenu : dict.openMenu
                         }
                         aria-expanded={mobileMenuOpen}
-                        className="
-                            rounded-lg
-                            p-2.5
-                            transition
-                            hover:bg-slate-200
-                            dark:hover:bg-slate-800
-                        "
+                        className="flex h-11 w-11 items-center justify-center border border-line transition hover:border-ink"
                     >
-                        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
                     </button>
                 </div>
 
-                {/* Navigation */}
-
-                <nav className="hidden items-center gap-8 text-sm font-medium lg:flex">
-                    {navLinks.map((link) => (
+                {/* Desktop nav */}
+                <nav className="hidden items-center gap-7 text-sm font-medium lg:flex">
+                    {navLinks.map((link, i) => (
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="transition hover:text-sky-600 dark:hover:text-sky-400"
+                            className="transition-colors hover:text-accent-ink"
                         >
+                            <span className="mr-1.5 font-mono text-[11px] text-accent-ink">
+                                0{i + 1}
+                            </span>
                             {link.label}
                         </Link>
                     ))}
                 </nav>
 
-                {/* Right Side */}
-
-                <div className="hidden items-center gap-4 lg:flex">
-                    {/* Download CV */}
-
+                {/* Right side */}
+                <div className="hidden items-center gap-3 lg:flex">
                     <a
                         href="/files/Edbert_Taidy_Resume.pdf"
                         download="Edbert_Taidy_Resume.pdf"
-                        className="
-                            rounded-full
-                            border
-                            border-slate-300
-                            px-5
-                            py-2
-                            text-sm
-                            font-medium
-                            transition
-                            hover:border-sky-400
-                            hover:text-sky-700
-                            dark:border-slate-700
-                            dark:hover:border-sky-500
-                            dark:hover:text-sky-300
-                        "
+                        className="text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-ink"
                     >
                         {dict.download}
                     </a>
 
-                    {/* Settings */}
+                    <span
+                        className="h-5 w-px bg-line"
+                        aria-hidden="true"
+                    />
 
-                    <div
-                        className="
-                            relative
-                            flex
-                            items-center
-                            gap-2
-                            rounded-full
-                            border
-                            border-slate-300
-                            bg-white
-                            px-2
-                            py-1
-                            shadow-sm
-                            dark:border-slate-700
-                            dark:bg-slate-900
-                        "
-                    >
-                        {/* Language */}
-
+                    <div className="relative">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             aria-expanded={isOpen}
                             aria-haspopup="listbox"
                             aria-label={dict.language}
-                            className="
-                                inline-flex
-                                min-h-[44px]
-                                items-center
-                                rounded-full
-                                px-3
-                                py-2
-                                text-sm
-                                transition
-                                hover:bg-slate-200
-                                dark:hover:bg-slate-800
-                            "
+                            className="inline-flex min-h-[44px] items-center gap-1.5 border border-line px-3 text-sm transition hover:border-ink"
                         >
-                            🌐 {LanguageNames[locale]}
+                            <span className="font-mono text-xs font-medium uppercase">
+                                {locale}
+                            </span>
+                            <ChevronDown size={15} />
                         </button>
 
                         {isOpen && (
                             <div
                                 role="listbox"
-                                className="
-                                    absolute
-                                    right-0
-                                    top-full
-                                    mt-3
-                                    flex
-                                    w-52
-                                    flex-col
-                                    overflow-hidden
-                                    rounded-2xl
-                                    border
-                                    border-slate-200
-                                    bg-white
-                                    shadow-xl
-                                    dark:border-slate-700
-                                    dark:bg-slate-900
-                                "
+                                className="absolute right-0 top-full mt-2 w-48 border border-line bg-paper shadow-[4px_4px_0_0_var(--color-ink)]"
                             >
                                 {LOCALES.map((code) => (
                                     <Link
                                         key={code}
                                         href={switchLocale(code)}
                                         onClick={() => setIsOpen(false)}
-                                        className="px-5 py-3 hover:bg-slate-200 dark:hover:bg-slate-800"
+                                        className="block px-4 py-3 text-sm transition-colors hover:bg-paper-deep"
                                     >
+                                        <span className="mr-2 font-mono text-[11px] uppercase text-muted">
+                                            {code}
+                                        </span>
                                         {LanguageNames[code]}
                                     </Link>
                                 ))}
                             </div>
                         )}
-
-                        {/* Divider */}
-
-                        <div className="h-6 w-px bg-slate-300 dark:bg-slate-700" />
-
-                        {/* Theme */}
-
-                        <button
-                            onClick={toggleTheme}
-                            aria-label={dict.toggleTheme}
-                            title={dict.toggleTheme}
-                            className="
-                                flex
-                                h-11
-                                w-11
-                                items-center
-                                justify-center
-                                rounded-full
-                                transition
-                                hover:bg-slate-200
-                                dark:hover:bg-slate-800
-                            "
-                        >
-                            <motion.div
-                                animate={{
-                                    rotate:
-                                        mounted && resolvedTheme === "dark"
-                                            ? 0
-                                            : 180,
-                                }}
-                                transition={{
-                                    duration: 0.35,
-                                }}
-                            >
-                                {themeIcon}
-                            </motion.div>
-                        </button>
                     </div>
+
+                    <button
+                        onClick={toggleTheme}
+                        aria-label={dict.toggleTheme}
+                        title={dict.toggleTheme}
+                        className="flex h-11 w-11 items-center justify-center border border-line transition hover:border-ink"
+                    >
+                        <motion.div
+                            animate={{
+                                rotate:
+                                    mounted && resolvedTheme === "dark"
+                                        ? 0
+                                        : 180,
+                            }}
+                            transition={{ duration: 0.35 }}
+                        >
+                            {themeIcon}
+                        </motion.div>
+                    </button>
                 </div>
             </div>
 
-            {/* ================= Mobile Menu ================= */}
-
+            {/* Mobile menu */}
             {mobileMenuOpen && (
-                <div
-                    className="
-                        lg:hidden
-                        border-t
-                        border-slate-200
-                        bg-white
-                        px-6
-                        py-5
-                        dark:border-slate-800
-                        dark:bg-slate-900
-                    "
-                >
-                    {/* Navigation */}
-
-                    <nav className="flex flex-col gap-1 text-sm font-medium">
-                        {navLinks.map((link) => (
+                <div className="border-t border-line bg-paper px-6 py-6 lg:hidden">
+                    <nav className="flex flex-col">
+                        {navLinks.map((link, i) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="block py-2.5 transition hover:text-sky-600 dark:hover:text-sky-400"
+                                className="flex items-baseline gap-3 border-b border-line py-3.5 font-display text-2xl font-medium transition-colors last:border-b-0 hover:text-accent-ink"
                             >
+                                <span className="font-mono text-xs text-accent-ink">
+                                    0{i + 1}
+                                </span>
                                 {link.label}
                             </Link>
                         ))}
                     </nav>
 
-                    <hr className="my-6 border-slate-200 dark:border-slate-700" />
-
-                    {/* Download */}
-
                     <a
                         href="/files/Edbert_Taidy_Resume.pdf"
                         download="Edbert_Taidy_Resume.pdf"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="
-                            block
-                            w-full
-                            rounded-lg
-                            border
-                            border-slate-300
-                            px-4
-                            py-3
-                            text-center
-                            text-sm
-                            font-medium
-                            transition
-                            hover:border-sky-400
-                            dark:border-slate-700
-                            dark:hover:border-sky-500
-                        "
+                        className="mt-6 block border border-ink px-4 py-3.5 text-center text-sm font-semibold transition-colors hover:bg-ink hover:text-paper"
                     >
                         {dict.download}
                     </a>
 
-                    <hr className="my-6 border-slate-200 dark:border-slate-700" />
-
-                    <div>
-                        <p className="mb-3 text-sm font-semibold">
-                            🌐 {dict.language}
-                        </p>
-
-                        <div className="grid grid-cols-2 gap-2">
-                            {LOCALES.map((code) => (
-                                <Link
-                                    key={code}
-                                    href={switchLocale(code)}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="
-                                        rounded-lg
-                                        border
-                                        border-slate-300
-                                        px-3
-                                        py-2.5
-                                        text-center
-                                        text-sm
-                                        hover:border-sky-400
-                                        dark:border-slate-700
-                                        dark:hover:border-sky-500
-                                    "
-                                >
-                                    {LanguageNames[code]}
-                                </Link>
-                            ))}
-                        </div>
+                    <p className="mb-3 mt-8 font-mono text-xs uppercase tracking-widest text-muted">
+                        {dict.language}
+                    </p>
+                    <div className="grid grid-cols-2 gap-2">
+                        {LOCALES.map((code) => (
+                            <Link
+                                key={code}
+                                href={switchLocale(code)}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="border border-line px-3 py-3 text-center text-sm transition hover:border-ink"
+                            >
+                                {LanguageNames[code]}
+                            </Link>
+                        ))}
                     </div>
-
-                    <hr className="my-6 border-slate-200 dark:border-slate-700" />
-
-                    {/* Theme */}
 
                     <button
                         onClick={toggleTheme}
                         aria-label={dict.toggleTheme}
-                        className="
-                            flex
-                            w-full
-                            items-center
-                            justify-center
-                            gap-2
-                            rounded-lg
-                            border
-                            border-slate-300
-                            px-4
-                            py-3
-                            transition
-                            hover:border-sky-400
-                            dark:border-slate-700
-                            dark:hover:border-sky-500
-                        "
+                        className="mt-6 flex w-full items-center justify-center gap-2 border border-line px-4 py-3.5 text-sm font-medium transition hover:border-ink"
                     >
                         {themeIcon}
-
                         <span>
                             {mounted && resolvedTheme === "dark"
                                 ? dict.darkMode

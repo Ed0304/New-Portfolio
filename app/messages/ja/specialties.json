@@ -1,0 +1,11 @@
+{
+  "title": "専門技術",
+  "lede": "作品を支える技術を役割別に整理。",
+  "groups": {
+    "interfaces": "インターフェース",
+    "services": "サービス・API",
+    "aiData": "AI・データ",
+    "platforms": "プラットフォーム"
+  },
+  "moreTools": "その他のツール"
+}

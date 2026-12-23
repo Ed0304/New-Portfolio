@@ -1,0 +1,11 @@
+{
+  "title": "技术专长",
+  "lede": "按职责归类的作品技术栈。",
+  "groups": {
+    "interfaces": "界面",
+    "services": "服务与 API",
+    "aiData": "AI 与数据",
+    "platforms": "平台"
+  },
+  "moreTools": "其他工具"
+}

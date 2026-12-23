@@ -20,6 +20,13 @@
 
     "featured": "Unggulan",
     "featuredProjects": "Proyek Unggulan",
+    "selectedWork": "Karya Pilihan",
+    "projectIndex": "Indeks Proyek",
+    "readCaseStudy": "Baca studi kasus",
+    "problem": "Masalah",
+    "outcome": "Hasil",
+    "roleLabel": "Peran",
+    "links": "Tautan",
     "allProjects": "Semua Proyek",
     "showAll": "Tampilkan semua proyek",
     "showLess": "Tampilkan lebih sedikit",

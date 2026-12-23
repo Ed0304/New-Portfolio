@@ -46,13 +46,6 @@ export async function generateMetadata({
     };
 }
 
-const sectionTitleClass = "mb-3 text-xl font-semibold";
-const bodyTextClass = "leading-7 text-slate-600 dark:text-slate-300";
-const chipClass =
-    "rounded-full bg-slate-100 px-3 py-1 text-sm font-medium dark:bg-slate-800";
-const linkButtonClass =
-    "flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 transition-colors hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:text-sky-300";
-
 export default async function ProjectCaseStudy({
     params,
 }: {
@@ -65,37 +58,46 @@ export default async function ProjectCaseStudy({
 
     const labels = dict.projects.labels;
 
+    const sections = [
+        { title: labels.overview, body: project.details.overview },
+        { title: labels.problem, body: project.details.problem },
+        { title: labels.solution, body: project.details.solution },
+    ].filter((section) => section.body);
+
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+        <div className="flex min-h-screen flex-col bg-paper text-ink transition-colors duration-300">
             <Header dict={dict.header} />
 
-            <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 lg:py-16">
                 <Link
                     href={`/${locale}#projects`}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 transition-colors hover:text-sky-500 dark:text-sky-300 dark:hover:text-sky-400"
+                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent-ink"
                 >
-                    <ArrowLeft size={16} />
+                    <ArrowLeft size={15} />
                     {labels.backToProjects}
                 </Link>
 
-                <header className="mt-8">
-                    <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                <header className="mt-8 border-t-2 border-ink pt-6">
+                    <p className="font-mono text-xs text-accent-ink">
+                        {labels.caseStudy}
+                    </p>
+                    <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                         {project.name}
                     </h1>
-                    <p className="mt-2 text-slate-600 dark:text-slate-300">
-                        {project.category} • {project.year} • {project.role}
+                    <p className="mt-4 font-mono text-xs text-muted">
+                        {project.category} · {project.year} · {project.role}
                     </p>
                     {"event" in project && project.event && (
-                        <div className="mt-4 inline-flex rounded-full bg-sky-100 px-4 py-2 text-sm font-medium text-sky-800 dark:bg-sky-950/70 dark:text-sky-200">
-                            🏆 {project.event.name}
+                        <p className="mt-4 inline-block bg-paper-deep px-3 py-1.5 font-mono text-xs text-accent-ink">
+                            ★ {project.event.name}
                             {"track" in project.event && project.event.track
-                                ? ` • ${project.event.track}`
+                                ? ` · ${project.event.track}`
                                 : ""}
-                        </div>
+                        </p>
                     )}
                 </header>
 
-                <div className="mt-8">
+                <div className="mt-10">
                     <ScreenshotCarousel
                         screenshots={project.screenshots}
                         emptyLabel={labels.noScreenshots}
@@ -104,161 +106,151 @@ export default async function ProjectCaseStudy({
                     />
                 </div>
 
-                <hr className="my-8 border-slate-200 dark:border-slate-800" />
-
-                {project.details.overview && (
-                    <section>
-                        <h2 className={sectionTitleClass}>
-                            {labels.overview}
-                        </h2>
-                        <p className={bodyTextClass}>
-                            {project.details.overview}
-                        </p>
-                    </section>
-                )}
-
-                {project.details.problem && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.problem}
-                        </h2>
-                        <p className={bodyTextClass}>
-                            {project.details.problem}
-                        </p>
-                    </section>
-                )}
-
-                {project.details.solution && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.solution}
-                        </h2>
-                        <p className={bodyTextClass}>
-                            {project.details.solution}
-                        </p>
-                    </section>
-                )}
-
-                <hr className="my-8 border-slate-200 dark:border-slate-800" />
-
-                <section>
-                    <h2 className={sectionTitleClass}>
-                        {labels.technologies}
-                    </h2>
-                    <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                            <span key={tech} className={chipClass}>
-                                {tech}
-                            </span>
+                <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
+                    {/* Main column */}
+                    <div className="lg:col-span-8">
+                        {sections.map((section) => (
+                            <section
+                                key={section.title}
+                                className="border-t border-line py-8 first:border-t-2 first:border-ink first:pt-6"
+                            >
+                                <h2 className="font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                    {section.title}
+                                </h2>
+                                <p className="mt-4 max-w-2xl leading-8">
+                                    {section.body}
+                                </p>
+                            </section>
                         ))}
+
+                        {project.details.features.length > 0 && (
+                            <section className="border-t border-line py-8">
+                                <h2 className="font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                    {labels.features}
+                                </h2>
+                                <ul className="mt-4 max-w-2xl space-y-2.5">
+                                    {project.details.features.map((feature) => (
+                                        <li
+                                            key={feature}
+                                            className="leading-7 text-muted"
+                                        >
+                                            {feature}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {project.details.challenges.length > 0 && (
+                            <section className="border-t border-line py-8">
+                                <h2 className="font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                    {labels.challenges}
+                                </h2>
+                                <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-6">
+                                    {project.details.challenges.map(
+                                        (challenge) => (
+                                            <li
+                                                key={challenge}
+                                                className="leading-7 text-muted"
+                                            >
+                                                {challenge}
+                                            </li>
+                                        )
+                                    )}
+                                </ul>
+                            </section>
+                        )}
+
+                        {project.details.lessons.length > 0 && (
+                            <section className="border-t border-b border-line py-8">
+                                <h2 className="font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                    {labels.lessons}
+                                </h2>
+                                <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-6">
+                                    {project.details.lessons.map((lesson) => (
+                                        <li
+                                            key={lesson}
+                                            className="leading-7 text-muted"
+                                        >
+                                            {lesson}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
                     </div>
-                </section>
 
-                {project.services.length > 0 && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.services}
-                        </h2>
-                        <div className="flex flex-wrap gap-2">
-                            {project.services.map((service) => (
-                                <span
-                                    key={service}
-                                    className="rounded-full bg-sky-100 px-3 py-1 text-sm font-medium text-sky-800 dark:bg-sky-950/70 dark:text-sky-200"
-                                >
-                                    {service}
-                                </span>
-                            ))}
+                    {/* Sidebar */}
+                    <aside className="lg:col-span-4">
+                        <div className="border-t-2 border-ink pt-6 lg:sticky lg:top-28">
+                            <h2 className="font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                {labels.technologies}
+                            </h2>
+                            <p className="mt-3 font-mono text-xs leading-6 text-muted">
+                                {project.technologies.join(" / ")}
+                            </p>
+
+                            {project.services.length > 0 && (
+                                <>
+                                    <h2 className="mt-8 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                        {labels.services}
+                                    </h2>
+                                    <p className="mt-3 font-mono text-xs leading-6 text-muted">
+                                        {project.services.join(" / ")}
+                                    </p>
+                                </>
+                            )}
+
+                            <h2 className="mt-8 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-widest text-accent-ink">
+                                {labels.links}
+                            </h2>
+                            <ul className="mt-3 space-y-1 border-b border-line pb-6">
+                                {project.links.github && (
+                                    <li>
+                                        <a
+                                            href={project.links.github}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium transition-colors hover:text-accent-ink"
+                                        >
+                                            <FaGithub size={16} />
+                                            {labels.github}
+                                        </a>
+                                    </li>
+                                )}
+                                {project.links.demo && (
+                                    <li>
+                                        <a
+                                            href={project.links.demo}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium transition-colors hover:text-accent-ink"
+                                        >
+                                            <ExternalLink size={16} />
+                                            {labels.demo}
+                                        </a>
+                                    </li>
+                                )}
+                                {project.links.download && (
+                                    <li>
+                                        <a
+                                            href={project.links.download}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium transition-colors hover:text-accent-ink"
+                                        >
+                                            <Download size={16} />
+                                            {labels.download}
+                                        </a>
+                                    </li>
+                                )}
+                            </ul>
                         </div>
-                    </section>
-                )}
-
-                {project.details.features.length > 0 && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.features}
-                        </h2>
-                        <ul className="space-y-3">
-                            {project.details.features.map((feature) => (
-                                <li key={feature} className={bodyTextClass}>
-                                    {feature}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
-
-                {project.details.challenges.length > 0 && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.challenges}
-                        </h2>
-                        <ul className="list-disc space-y-2 pl-6">
-                            {project.details.challenges.map((challenge) => (
-                                <li key={challenge} className={bodyTextClass}>
-                                    {challenge}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
-
-                {project.details.lessons.length > 0 && (
-                    <section className="mt-8">
-                        <h2 className={sectionTitleClass}>
-                            {labels.lessons}
-                        </h2>
-                        <ul className="list-disc space-y-2 pl-6">
-                            {project.details.lessons.map((lesson) => (
-                                <li key={lesson} className={bodyTextClass}>
-                                    {lesson}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
-
-                <hr className="my-8 border-slate-200 dark:border-slate-800" />
-
-                <section className="flex flex-wrap gap-4">
-                    {project.links.github && (
-                        <a
-                            href={project.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={linkButtonClass}
-                        >
-                            <FaGithub size={18} />
-                            <span>{labels.github}</span>
-                        </a>
-                    )}
-
-                    {project.links.demo && (
-                        <a
-                            href={project.links.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={linkButtonClass}
-                        >
-                            <ExternalLink size={18} />
-                            <span>{labels.demo}</span>
-                        </a>
-                    )}
-
-                    {project.links.download && (
-                        <a
-                            href={project.links.download}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={linkButtonClass}
-                        >
-                            <Download size={18} />
-                            <span>{labels.download}</span>
-                        </a>
-                    )}
-                </section>
+                    </aside>
+                </div>
             </main>
 
-            <Footer dict={dict.footer} />
+            <Footer dict={dict.footer} nav={dict.header} locale={locale} />
         </div>
     );
 }

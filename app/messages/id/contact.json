@@ -1,6 +1,7 @@
 {
     "title" : "Kontak",
     "greeting": "Memiliki pertanyaan, peluang kolaborasi, atau ingin berdiskusi? Jangan ragu untuk menghubungi saya.",
+    "directLabel": "Kirim email langsung",
     "name" : "Nama",
     "email" : "Email",
     "subject": "Subjek",

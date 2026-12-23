@@ -1,6 +1,7 @@
 {
     "title" : "Contact Me",
     "greeting": "Have a question, opportunity, or just want to say hello? I'd love to hear from you.",
+    "directLabel": "Email me directly",
     "name" : "Name",
     "email" : "Email",
     "subject": "Subject",

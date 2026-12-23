@@ -20,6 +20,13 @@
 
     "featured": "精选推荐",
     "featuredProjects": "精选项目",
+    "selectedWork": "精选作品",
+    "projectIndex": "项目索引",
+    "readCaseStudy": "阅读案例",
+    "problem": "问题",
+    "outcome": "成果",
+    "roleLabel": "角色",
+    "links": "链接",
     "allProjects": "所有项目",
     "showAll": "显示所有项目",
     "showLess": "收起",

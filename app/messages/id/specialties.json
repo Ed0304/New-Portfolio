@@ -1,0 +1,11 @@
+{
+  "title": "Spesialisasi Teknis",
+  "lede": "Peralatan di balik setiap karya, dikelompokkan menurut perannya.",
+  "groups": {
+    "interfaces": "Antarmuka",
+    "services": "Layanan & API",
+    "aiData": "AI & Data",
+    "platforms": "Platform"
+  },
+  "moreTools": "Peralatan lain"
+}
